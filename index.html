@@ -3,324 +3,328 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#08192B" />
-<title>分享赢会员 · 手机活动页</title>
+<meta name="theme-color" content="#FFD900" />
+<title>分享赢会员 · YOUDOBOX</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" />
 <style>
 :root{
-  --bg-deep:#071627;
-  --bg-mid:#0B2137;
-  --bg-soft:#123456;
-  --mint:#7CECC7;
-  --mint-2:#4FD3AC;
-  --mint-deep:#2AA981;
-  --gold:#FFC94D;
-  --gold-2:#FFAE3D;
-  --ink:#0B3B33;
-  --ink-2:#256B57;
-  --text:#FFFFFF;
-  --text-2:rgba(255,255,255,.66);
-  --text-3:rgba(255,255,255,.42);
-  --line:rgba(255,255,255,.10);
-  --card:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.028));
-  --r-lg:22px;
-  --r-md:16px;
+  --bg:#F5F5F7;
+  --card:#FFFFFF;
+  --ink:#1E1E1E;
+  --ink-2:#55555C;
+  --ink-3:#9A9AA2;
+  --placeholder:#C4C4CC;
+  --line:#F0F0F4;
+  --field:#F2F2F5;
+  --purple:#6A3AEF;
+  --purple-2:#7442FF;
+  --purple-grad:linear-gradient(135deg,#6738EB 0%,#7442FF 100%);
+  --purple-soft:#F1ECFF;
+  --yellow:#FFD900;
+  --yellow-grad:linear-gradient(160deg,#FFDD22 0%,#FFC800 100%);
+  --green:#22C16B;
+  --red:#FC6B4F;
+  --r-card:24px;
+  --r-btn:30px;
+  --shadow-card:0 6px 20px rgba(40,40,70,.05);
+  --shadow-purple:0 10px 24px rgba(106,58,239,.28);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:#050D17}
+html{background:#ECECF1}
 html,body{margin:0;padding:0}
 body{
-  font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-  background:radial-gradient(120% 60% at 50% 0%,#143F62 0%,#0A1D31 45%,#061220 100%);
-  color:var(--text);
+  font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","OPPO Sans","Microsoft YaHei",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
   min-height:100vh;
   -webkit-font-smoothing:antialiased;
 }
 img{display:block}
 button{font-family:inherit;border:none;background:none;color:inherit;cursor:pointer}
+b,strong{font-weight:700}
 
 /* ===== 手机容器 ===== */
 .app{
-  position:relative;
-  width:100%;
-  max-width:420px;
-  margin:0 auto;
-  min-height:100vh;
-  overflow:hidden;
-  background:linear-gradient(180deg,#0C2340 0%,#0A1E34 42%,#071526 100%);
+  position:relative;width:100%;max-width:430px;margin:0 auto;min-height:100vh;
+  background:var(--bg);overflow:hidden;
 }
 @media (min-width:520px){
-  .app{min-height:calc(100vh - 24px);margin:12px auto;border-radius:28px;box-shadow:0 24px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
-  body{background:#050D17}
+  .app{min-height:calc(100vh - 24px);margin:12px auto;border-radius:32px;
+    box-shadow:0 24px 80px rgba(30,30,50,.18);}
+  html{background:#E4E4EC}
 }
-.view{display:none;padding-bottom:36px}
+.view{display:none;padding-bottom:40px}
 .view.on{display:block;animation:fade .28s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-/* ===== 顶栏 ===== */
-.topbar{
-  position:sticky;top:0;z-index:20;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;padding:14px 18px 10px;
-  background:linear-gradient(180deg,rgba(10,30,52,.92),rgba(10,30,52,.55) 70%,rgba(10,30,52,0));
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-}
-.brand-mini{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;font-weight:700;color:#fff}
-.brand-mini i{width:18px;height:18px;border-radius:6px;background:linear-gradient(140deg,var(--mint),var(--mint-deep));display:block;position:relative}
-.brand-mini i::after{content:"";position:absolute;inset:4px;border-radius:3px;background:rgba(255,255,255,.85)}
-.top-actions{display:flex;align-items:center;gap:8px}
-.rule-link{
-  display:flex;align-items:center;gap:4px;
-  padding:7px 13px;border-radius:999px;font-size:12px;color:#DFF6EE;
-  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);
-}
-.back-btn{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.08);font-size:12.5px;color:#D9E9F4}
+/* ===== 首页黄色头图 ===== */
+.hero{position:relative;padding:14px 20px 46px;background:var(--yellow-grad);overflow:hidden}
+.hero::before{content:"";position:absolute;right:-60px;top:-70px;width:210px;height:210px;border-radius:50%;
+  background:rgba(255,255,255,.16);pointer-events:none}
+.hero::after{content:"";position:absolute;left:-40px;bottom:30px;width:120px;height:120px;border-radius:50%;
+  background:rgba(255,170,0,.14);pointer-events:none}
+.hero-wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:26px;display:block}
+.hero-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.brand-mini{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;font-weight:900;color:#3A2A00}
+.brand-mini i{width:22px;height:22px;border-radius:7px;background:var(--purple-grad);display:block;position:relative;
+  box-shadow:0 4px 10px rgba(106,58,239,.35)}
+.brand-mini i::after{content:"";position:absolute;inset:5px;border-radius:3px;background:#FFD900}
+.rule-pill{display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:999px;
+  background:rgba(255,255,255,.62);font-size:12.5px;font-weight:600;color:#4A3700;
+  backdrop-filter:blur(6px)}
+.hero h1{position:relative;z-index:2;margin:0 0 9px;font-size:27px;line-height:1.32;font-weight:900;color:#2A1D00;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--purple);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:-2px;bottom:2px;height:8px;border-radius:6px;
+  background:rgba(255,255,255,.75);z-index:-1}
+.hero p{position:relative;z-index:2;margin:0;font-size:13.5px;color:rgba(58,42,0,.66);line-height:1.65;font-weight:500}
+.hero-tags{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:600;
+  background:rgba(255,255,255,.6);color:#5C4400}
+.pill.purple{background:var(--purple-grad);color:#fff;box-shadow:0 6px 14px rgba(106,58,239,.28)}
+
+.home-body{position:relative;z-index:3;margin-top:-22px}
+
+/* ===== 内页导航 ===== */
+.subnav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding:12px 14px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.subnav .title{font-size:17px;font-weight:700;color:var(--ink)}
+.icon-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#333}
+.icon-btn:active{background:var(--field)}
+.nav-right{min-width:38px;display:flex;justify-content:flex-end}
+.nav-text{font-size:13.5px;color:var(--purple);font-weight:600;padding:8px 6px}
 
 /* ===== 通用 ===== */
-.sec{padding:0 18px;margin-top:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;padding:0 18px}
-.section-title h2{font-size:15px;margin:0;font-weight:700;letter-spacing:.01em}
-.section-title span{font-size:12px;color:var(--text-3)}
-.btn{
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  width:100%;height:52px;border-radius:999px;font-size:15.5px;font-weight:700;
-  transition:transform .15s ease,box-shadow .2s ease,opacity .2s;
-}
-.btn:active{transform:scale(.975)}
-.btn-primary{background:linear-gradient(100deg,#A8F4DA,#4FD3AC 62%,#3CC79F);color:#063A2C;box-shadow:0 10px 26px rgba(64,205,166,.30)}
-.btn-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.20);color:#fff;height:46px;font-size:14px;font-weight:500}
-.btn-gold{background:linear-gradient(100deg,#FFD877,#FFB43A);color:#5A3200;box-shadow:0 10px 26px rgba(255,180,58,.26)}
-.btn[disabled]{opacity:.38;box-shadow:none;pointer-events:none}
-.btn-sm{height:40px;font-size:13px;border-radius:999px;width:auto;padding:0 18px;display:inline-flex}
-.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:11.5px;background:rgba(124,236,199,.14);color:#9FF0D8;border:1px solid rgba(124,236,199,.28)}
-.pill.gold{background:rgba(255,201,77,.14);color:#FFDE9B;border-color:rgba(255,201,77,.28)}
+.sec{padding:0 16px;margin-top:14px}
+.card{background:var(--card);border-radius:var(--r-card);padding:18px 16px;box-shadow:var(--shadow-card)}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 20px 11px}
+.section-title h2{font-size:17px;margin:0;font-weight:800;color:var(--ink)}
+.section-title span{font-size:12.5px;color:var(--ink-3)}
+.link-more{color:var(--purple)!important;font-weight:600}
 
-/* ===== 首页 hero ===== */
-.hero{position:relative;padding:6px 18px 0;overflow:hidden}
-.hero::before{
-  content:"";position:absolute;left:-30%;right:-30%;top:-90px;height:280px;
-  background:radial-gradient(60% 60% at 50% 40%,rgba(79,211,172,.30),transparent 70%);
-  pointer-events:none;
-}
-.hero-wave{position:absolute;left:0;right:0;top:10px;height:120px;opacity:.5;pointer-events:none}
-.hero h1{
-  position:relative;margin:6px 0 8px;font-size:26px;line-height:1.32;font-weight:900;letter-spacing:.01em;
-}
-.hero h1 em{font-style:normal;color:var(--gold);position:relative}
-.hero h1 em::after{content:"";position:absolute;left:0;right:-2px;bottom:1px;height:7px;border-radius:6px;background:rgba(255,201,77,.26)}
-.hero p{margin:0;font-size:13px;color:var(--text-2);line-height:1.6}
-.hero-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border-radius:var(--r-btn);
+  font-size:16.5px;font-weight:700;transition:transform .15s ease,box-shadow .2s ease,opacity .2s,background .2s}
+.btn:active{transform:scale(.975)}
+.btn-primary{background:var(--purple-grad);color:#fff;box-shadow:var(--shadow-purple)}
+.btn-primary[disabled]{background:#D6D6DE;box-shadow:none;color:#fff;pointer-events:none}
+.btn-ghost{background:var(--field);color:var(--ink);height:48px;font-size:15px;font-weight:600}
+.btn-yellow{background:var(--yellow-grad);color:#4A3300;box-shadow:0 10px 24px rgba(255,190,0,.32)}
+.btn-sm{height:40px;font-size:13.5px;border-radius:999px;width:auto;padding:0 18px;display:inline-flex}
 
 /* ===== 海报卡 ===== */
-.poster-wrap{padding:0 18px;margin-top:16px}
-.poster-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 12px 14px}
-.poster-card-top{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 10px}
-.poster-card-top b{font-size:13px;font-weight:700}
-.poster-card-top span{font-size:11px;color:var(--text-3)}
+.poster-card{background:var(--card);border-radius:var(--r-card);padding:14px 14px 16px;box-shadow:var(--shadow-card)}
+.poster-card-top{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 11px}
+.poster-card-top b{font-size:14.5px;font-weight:800}
+.poster-card-top span{font-size:11.5px;color:var(--ink-3)}
 
-/* ===== 海报本体 ===== */
 .poster{
-  position:relative;width:100%;aspect-ratio:3/4;border-radius:16px;overflow:hidden;
-  background:linear-gradient(165deg,#C6FAE7 0%,#8DEECB 38%,#57D8B2 100%);
-  color:var(--ink);
-  padding:15px 15px 0;
-  display:flex;flex-direction:column;
-  box-shadow:0 10px 30px rgba(0,0,0,.28);
+  position:relative;width:100%;aspect-ratio:3/4;border-radius:20px;overflow:hidden;
+  background:linear-gradient(168deg,#FFE23D 0%,#FFC800 100%);
+  color:#4A2E00;padding:16px 16px 0;display:flex;flex-direction:column;
+  box-shadow:0 12px 30px rgba(214,158,0,.28);
 }
-.poster::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:52px;
-  background:repeating-linear-gradient(104deg,rgba(43,150,118,.16) 0 2px,transparent 2px 13px);
-  opacity:.7;pointer-events:none;
-}
+.poster::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.35) 2.2px,transparent 2.4px);
+  background-size:34px 34px;background-position:8px 10px}
 .p-head{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
-.p-brand{font-size:11px;font-weight:900;letter-spacing:.16em;color:#0E4B3D}
-.p-ym{font-size:10px;font-weight:700;color:#8A5A00;letter-spacing:.06em}
-.p-title{margin:10px 0 8px;font-size:18px;font-weight:900;text-align:center;color:#0C4839;letter-spacing:.02em}
+.p-brand{font-size:11px;font-weight:900;letter-spacing:.14em;color:#7A5200}
+.p-ym{font-size:10px;font-weight:800;color:#8A5A00;background:rgba(255,255,255,.55);padding:3px 8px;border-radius:999px}
+.p-title{margin:12px 0 8px;font-size:21px;font-weight:900;text-align:center;line-height:1.25;position:relative;z-index:2;
+  color:#FFE45C;-webkit-text-stroke:1.4px #5B2BD6;
+  text-shadow:0 2px 0 #FF5DA2,0 4px 0 #5B2BD6,0 7px 10px rgba(91,43,214,.28);letter-spacing:.02em}
 .p-body{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;min-height:0}
-.ring{
-  width:106px;height:106px;border-radius:50%;position:relative;
-  display:grid;place-items:center;margin:2px 0 8px;
-  background:conic-gradient(#2E9C7A 0deg 236deg,rgba(255,255,255,.92) 236deg 360deg);
-}
-.ring i{
-  width:84px;height:84px;border-radius:50%;background:#EBFCF4;font-style:normal;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-}
-.ring b{font-size:26px;line-height:1;color:#0C5A45;font-weight:900}
-.ring em{font-style:normal;font-size:10px;color:#3E8471}
-.p-sub{font-size:11px;color:#22624F;text-align:center}
-.p-sub b{color:#0C4839;font-weight:900;font-size:13px}
-.p-art{position:relative;flex:none;height:150px;margin-top:auto;width:100%;display:flex;align-items:flex-end;justify-content:center;padding-top:4px}
-.p-art img{height:100%;width:auto;max-width:78%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(20,90,70,.20))}
-.star{position:absolute;color:#8A5A00;opacity:.85}
+.ring{width:104px;height:104px;border-radius:50%;position:relative;display:grid;place-items:center;margin:4px 0 8px;
+  background:conic-gradient(var(--purple) 0deg 236deg,#fff 236deg 360deg);
+  box-shadow:0 8px 18px rgba(91,43,214,.25)}
+.ring i{width:82px;height:82px;border-radius:50%;background:#F6F1FF;font-style:normal;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.ring b{font-size:26px;line-height:1;color:var(--purple);font-weight:900}
+.ring em{font-style:normal;font-size:10px;color:#8B7BB8;font-weight:600}
+.p-sub{font-size:11.5px;color:#6E4D00;text-align:center;font-weight:500}
+.p-sub b{color:#4A2E00;font-weight:900;font-size:13px}
+.p-art{position:relative;flex:none;height:148px;margin-top:auto;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.p-art::before{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
+  width:210px;height:118px;border-radius:26px;
+  background:linear-gradient(160deg,#4F8DFF 0%,#6A3AEF 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 10px 20px rgba(70,60,180,.30)}
+.p-art img{position:relative;z-index:1;height:100%;width:auto;max-width:74%;object-fit:contain;
+  filter:drop-shadow(0 8px 12px rgba(40,20,80,.28))}
+.star{position:absolute;z-index:2}
 .star svg{display:block}
-.p-foot{
-  position:relative;z-index:3;flex:none;margin:8px -15px 0;background:#fff;padding:10px 12px;
-  display:flex;align-items:center;gap:10px;min-height:58px;
-}
-.qr{width:40px;height:40px;border-radius:5px;flex:none;display:grid;place-items:center;background:#F4F7F6;overflow:hidden}
-.qr canvas{display:block;width:38px !important;height:38px !important}
-.qr img{display:none}
+.p-foot{position:relative;z-index:3;flex:none;margin:10px -16px 0;background:#fff;padding:10px 14px;
+  display:flex;align-items:center;gap:10px;min-height:58px}
+.qr{width:42px;height:42px;border-radius:8px;flex:none;display:grid;place-items:center;background:#F6F4FC;overflow:hidden}
+.qr canvas{display:block;width:40px !important;height:40px !important}
 .p-foot-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
-.p-foot-txt b{font-size:11px;color:#123A2E;font-weight:800;white-space:nowrap}
-.p-foot-txt span{font-size:9px;color:#7C8F92;white-space:nowrap}
-/* 主题：体验官 / 热量 / 榜单 / 品牌 */
-.p-big{font-size:34px;font-weight:900;color:#0C5A45;line-height:1.05;text-align:center;margin:6px 0 4px}
-.p-big small{font-size:12px;font-weight:700;margin-left:3px;color:#3E8471}
-.p-label{font-size:10px;letter-spacing:.1em;color:#3E8471;margin:12px 0 4px}
-.p-game{font-size:19px;font-weight:900;color:#0C4839;margin:0 0 6px;text-align:center;line-height:1.3}
+.p-foot-txt b{font-size:11.5px;color:#2A1D55;font-weight:800;white-space:nowrap}
+.p-foot-txt span{font-size:9.5px;color:#9A9AA2;white-space:nowrap}
+.p-big{font-size:36px;font-weight:900;color:var(--purple);line-height:1.05;text-align:center;margin:8px 0 4px;
+  text-shadow:0 3px 0 rgba(255,255,255,.7)}
+.p-big small{font-size:12px;font-weight:800;margin-left:3px;color:#7A5200}
+.p-label{font-size:10.5px;letter-spacing:.1em;color:#8A5A00;margin:12px 0 4px;font-weight:700}
+.p-game{font-size:19px;font-weight:900;color:#4A2E00;margin:0 0 6px;text-align:center;line-height:1.3}
 .p-chips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;justify-content:center}
-.p-chip{background:rgba(255,255,255,.86);border-radius:999px;padding:5px 9px;font-size:10px;color:#22624F;font-weight:700}
-.p-rank{width:100%;margin-top:8px;display:flex;flex-direction:column;gap:7px}
-.p-rank li{display:flex;align-items:center;gap:8px;list-style:none;font-size:12px;color:#17493B}
-.p-rank li b{font-size:11px;color:#7C8F92;font-weight:800;width:16px}
-.p-rank li.top b{color:#C07A00}
-.p-rank li.top span{color:#0C4839;font-weight:800}
+.p-chip{background:rgba(255,255,255,.85);border-radius:999px;padding:5px 10px;font-size:10px;color:#6A3AEF;font-weight:700}
+.p-rank{width:100%;margin-top:8px}
+.p-rank ul{margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.p-rank li{display:flex;align-items:center;gap:8px;list-style:none;font-size:12px;color:#4A2E00;font-weight:600}
+.p-rank li b{font-size:11px;color:#B09A55;font-weight:900;width:16px}
+.p-rank li.top b{color:var(--purple)}
+.p-rank li.top span{color:#2A1D55;font-weight:900}
 .p-rank li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.p-rank ul{margin:0;padding:0}
-.p-slogan{font-size:22px;font-weight:900;line-height:1.34;text-align:center;color:#0C4839;margin:14px 0 8px}
-.p-slogan-tip{font-size:10.5px;color:#3E8471;text-align:center}
+.p-slogan{font-size:24px;font-weight:900;line-height:1.36;text-align:center;color:#4A2E00;margin:16px 0 8px;
+  text-shadow:0 2px 0 rgba(255,255,255,.65)}
+.p-slogan-tip{font-size:11px;color:#7A5200;text-align:center;font-weight:600}
 
-/* 主题切换 */
-.theme-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding-bottom:2px}
-.theme-tab{
-  flex:none;padding:7px 12px;border-radius:999px;font-size:12px;color:var(--text-2);
-  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);white-space:nowrap;
-}
-.theme-tab.on{color:#063A2C;background:linear-gradient(100deg,#A8F4DA,#4FD3AC);border-color:transparent;font-weight:700}
-.theme-tab[disabled]{opacity:.35}
-.poster-actions{display:flex;gap:9px;margin-top:12px}
-.poster-actions .btn{height:46px;font-size:14px}
+.theme-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0}
+.theme-tab{flex:none;padding:8px 14px;border-radius:999px;font-size:12.5px;color:var(--ink-2);
+  background:var(--field);white-space:nowrap;font-weight:600}
+.theme-tab.on{color:#fff;background:var(--purple-grad);font-weight:700;box-shadow:0 6px 14px rgba(106,58,239,.25)}
+.poster-actions{display:flex;gap:10px;margin-top:14px}
+.poster-actions .btn{height:48px;font-size:15px}
 .poster-actions .btn-primary{flex:1.5}
 .poster-actions .btn-ghost{flex:1}
 
 /* ===== 步骤 ===== */
-.steps{display:flex;gap:6px;margin-top:8px}
-.step{flex:1;position:relative;padding:12px 9px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);text-align:center}
-.step b{display:block;font-size:11.5px;margin-bottom:4px;color:#fff}
-.step p{margin:0;font-size:10.5px;line-height:1.5;color:var(--text-3)}
-.step-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:800;margin-bottom:7px;background:rgba(124,236,199,.16);color:#9FF0D8;border:1px solid rgba(124,236,199,.3)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.step{padding:14px 10px;border-radius:18px;background:var(--card);text-align:center;box-shadow:var(--shadow-card)}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+  font-size:13px;font-weight:900;margin-bottom:8px;background:var(--purple-soft);color:var(--purple)}
+.step b{display:block;font-size:13px;margin-bottom:4px;color:var(--ink)}
+.step p{margin:0;font-size:10.5px;line-height:1.55;color:var(--ink-3)}
 
-/* ===== 规则摘要 ===== */
-.rule-list{display:flex;flex-direction:column;gap:11px;margin-top:2px}
-.rule-row{display:flex;gap:10px;align-items:flex-start}
-.rule-row i{
-  flex:none;width:18px;height:18px;border-radius:50%;margin-top:1px;
-  background:rgba(124,236,199,.16);border:1px solid rgba(124,236,199,.32);
-  display:grid;place-items:center;color:#9FF0D8;font-size:10px;font-style:normal;font-weight:800
-}
-.rule-row div{font-size:13px;line-height:1.58;color:rgba(255,255,255,.86)}
-.rule-row div b{color:#fff}
-.rule-row div span{color:var(--text-3)}
+/* ===== 上传 CTA ===== */
+.upload-cta{display:flex;align-items:center;gap:13px}
+.upload-cta .ic{width:48px;height:48px;border-radius:16px;flex:none;background:var(--purple-soft);display:grid;place-items:center}
+.upload-cta .txt{flex:1;min-width:0}
+.upload-cta .txt b{display:block;font-size:14.5px;margin-bottom:3px;color:var(--ink)}
+.upload-cta .txt span{font-size:11.5px;color:var(--ink-3);line-height:1.5}
+.upload-cta + .btn{margin-top:15px}
 
-/* ===== 上传入口 ===== */
-.upload-cta{display:flex;align-items:center;gap:12px}
-.upload-cta .ic{width:44px;height:44px;border-radius:14px;flex:none;background:rgba(124,236,199,.14);display:grid;place-items:center}
-.upload-cta .txt{flex:1}
-.upload-cta .txt b{display:block;font-size:14px;margin-bottom:3px}
-.upload-cta .txt span{font-size:11.5px;color:var(--text-3);line-height:1.5}
+/* ===== 规则行 ===== */
+.rule-list{display:flex;flex-direction:column;gap:14px}
+.rule-row{display:flex;gap:11px;align-items:flex-start}
+.rule-row i{flex:none;width:21px;height:21px;border-radius:50%;margin-top:1px;
+  background:var(--purple-soft);display:grid;place-items:center;color:var(--purple);
+  font-size:11px;font-style:normal;font-weight:900}
+.rule-row div{font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.rule-row div b{color:var(--ink)}
+.rule-row div span{color:var(--ink-3)}
+.foot-note{font-size:11px;line-height:1.7;color:var(--ink-3);margin:16px 4px 0}
 
-/* ===== 规则页 ===== */
-.doc{padding:0 18px}
-.doc h1{font-size:22px;margin:6px 0 6px;font-weight:900}
-.doc .meta{font-size:12px;color:var(--text-3);margin-bottom:18px}
-.doc-sec{margin-bottom:16px}
-.doc-sec h3{font-size:14px;margin:0 0 8px;display:flex;align-items:center;gap:8px;font-weight:700}
-.doc-sec h3 em{font-style:normal;width:22px;height:22px;border-radius:8px;background:rgba(124,236,199,.14);color:#9FF0D8;font-size:11px;display:grid;place-items:center;font-weight:800}
-.doc-sec p{margin:0 0 7px;font-size:13px;line-height:1.68;color:rgba(255,255,255,.8)}
-.doc-sec p b{color:#fff}
-.doc-sec ul{margin:0;padding-left:16px}
-.doc-sec ul li{font-size:13px;line-height:1.68;color:rgba(255,255,255,.8);margin-bottom:5px}
-.doc-sec ul li::marker{color:var(--mint)}
-.hl{background:rgba(255,201,77,.10);border:1px solid rgba(255,201,77,.22);border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.65;color:#FFE7B5;margin-top:6px}
+/* ===== 规则文档页 ===== */
+.doc{padding:18px 16px 0}
+.doc h1{font-size:23px;margin:2px 0 5px;font-weight:900;color:var(--ink)}
+.doc .meta{font-size:12.5px;color:var(--ink-3);margin-bottom:16px}
+.doc-sec{background:var(--card);border-radius:var(--r-card);padding:16px;margin-bottom:12px;box-shadow:var(--shadow-card)}
+.doc-sec h3{font-size:15.5px;margin:0 0 10px;display:flex;align-items:center;gap:9px;font-weight:800;color:var(--ink)}
+.doc-sec h3 em{font-style:normal;width:24px;height:24px;border-radius:8px;background:var(--purple-soft);
+  color:var(--purple);font-size:12px;display:grid;place-items:center;font-weight:900}
+.doc-sec p{margin:0 0 8px;font-size:13.5px;line-height:1.72;color:var(--ink-2)}
+.doc-sec p b{color:var(--ink)}
+.doc-sec ul{margin:0;padding-left:18px}
+.doc-sec ul li{font-size:13.5px;line-height:1.72;color:var(--ink-2);margin-bottom:6px}
+.doc-sec ul li::marker{color:var(--purple)}
+.hl{background:var(--purple-soft);border-radius:16px;padding:13px 14px;font-size:12.5px;line-height:1.68;
+  color:#5B3FB8;margin-top:10px}
 
 /* ===== 上传页 ===== */
-.dropzone{
-  margin-top:6px;border-radius:18px;border:1.5px dashed rgba(124,236,199,.38);
-  background:rgba(124,236,199,.05);padding:26px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
-}
-.dropzone .ic{width:54px;height:54px;border-radius:50%;background:rgba(124,236,199,.16);display:grid;place-items:center}
-.dropzone b{font-size:14.5px}
-.dropzone p{margin:0;font-size:11.5px;color:var(--text-3);line-height:1.6}
-.shot-preview{position:relative;border-radius:16px;overflow:hidden;background:#0A1B2C;border:1px solid rgba(255,255,255,.12)}
-.shot-preview img{width:100%;max-height:300px;object-fit:contain}
-.shot-tools{display:flex;gap:9px;margin-top:10px}
-.shot-tools .btn{height:42px;font-size:13px}
-.req-list{display:flex;flex-direction:column;gap:9px}
-.req{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:rgba(255,255,255,.8);line-height:1.55}
+.page-head{padding:20px 20px 4px}
+.page-head h2{font-size:22px;margin:0 0 8px;font-weight:900}
+.page-head p{margin:0;font-size:13px;color:var(--ink-3);line-height:1.65}
+.req-list{display:flex;flex-direction:column;gap:12px}
+.req{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink-2);line-height:1.6}
 .req svg{flex:none;margin-top:2px}
-.tips{font-size:11.5px;color:var(--text-3);line-height:1.65;margin:12px 2px 0}
+.dropzone{margin-top:4px;border-radius:20px;border:1.6px dashed #D6D6E0;background:#FAFAFC;
+  padding:34px 16px;display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center}
+.dropzone:active{background:var(--purple-soft)}
+.dropzone .ic{width:58px;height:58px;border-radius:20px;background:var(--purple-soft);display:grid;place-items:center}
+.dropzone b{font-size:15px;color:var(--ink)}
+.dropzone p{margin:0;font-size:12px;color:var(--ink-3);line-height:1.6}
+.shot-preview{position:relative;border-radius:20px;overflow:hidden;background:var(--field);
+  border:1px solid var(--line)}
+.shot-preview img{width:100%;max-height:320px;object-fit:contain}
+.shot-tools{display:flex;gap:10px;margin-top:12px}
+.shot-tools .btn{height:46px;font-size:14px}
+.tips{font-size:12px;color:var(--ink-3);line-height:1.65;margin:13px 2px 0;text-align:center}
 
-/* ===== 成功页 ===== */
-.result-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 18px 0}
-.result-ic{
-  width:74px;height:74px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px;
-  background:linear-gradient(140deg,rgba(124,236,199,.26),rgba(79,211,172,.10));
-  border:1px solid rgba(124,236,199,.42);
-  box-shadow:0 0 0 8px rgba(124,236,199,.06);
-}
-.result-ic.gold{background:linear-gradient(140deg,rgba(255,201,77,.26),rgba(255,174,61,.10));border-color:rgba(255,201,77,.45);box-shadow:0 0 0 8px rgba(255,201,77,.06)}
-.result-ic.warn{background:linear-gradient(140deg,rgba(255,138,61,.22),rgba(255,174,61,.08));border-color:rgba(255,174,61,.4);box-shadow:0 0 0 8px rgba(255,174,61,.06)}
-.result-hero h1{margin:0 0 8px;font-size:22px;font-weight:900;line-height:1.35}
-.result-hero p{margin:0;font-size:13px;color:var(--text-2);line-height:1.65;max-width:300px}
-.info-list{margin-top:4px;display:flex;flex-direction:column;gap:0}
-.info-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:12.5px}
+/* ===== 结果页 ===== */
+.result-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 28px 8px}
+.result-ic{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;margin-bottom:18px;
+  background:var(--purple-soft);box-shadow:0 0 0 10px rgba(106,58,239,.05)}
+.result-ic.gold{background:#FFF4D1;box-shadow:0 0 0 10px rgba(255,200,0,.12)}
+.result-ic.warn{background:#FFEDE8;box-shadow:0 0 0 10px rgba(252,107,79,.08)}
+.result-hero h1{margin:0 0 9px;font-size:22px;font-weight:900;line-height:1.35}
+.result-hero p{margin:0;font-size:13.5px;color:var(--ink-3);line-height:1.7;max-width:310px}
+.result-hero p b{color:var(--purple)}
+.info-list{display:flex;flex-direction:column}
+.info-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;
+  border-bottom:1px solid var(--line);font-size:13.5px}
 .info-row:last-child{border-bottom:none}
-.info-row span{color:var(--text-3)}
-.info-row b{font-weight:600;color:#fff}
-.reward-box{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(120deg,rgba(255,201,77,.14),rgba(255,174,61,.05));border:1px solid rgba(255,201,77,.26)}
-.reward-box .n{font-size:20px;font-weight:900;color:#FFD877}
-.reward-box .n small{font-size:11px;color:#FFE7B5;font-weight:500;display:block;margin-top:2px}
+.info-row span{color:var(--ink-3)}
+.info-row b{font-weight:700;color:var(--ink)}
+.reward-box{display:flex;align-items:center;gap:12px;padding:16px;border-radius:18px;
+  background:linear-gradient(120deg,#FFF4D1,#FFFBEC);border:1px solid #FBE6A2}
+.reward-box .n{font-size:21px;font-weight:900;color:#C88800}
+.reward-box .n small{font-size:11.5px;color:#A9822F;font-weight:500;display:block;margin-top:3px}
 
-/* ===== 底部 sheet ===== */
-.mask{position:fixed;inset:0;background:rgba(3,10,18,.66);backdrop-filter:blur(4px);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+/* ===== 底部 sheet（对齐 APP 分享面板） ===== */
+.mask{position:fixed;inset:0;background:rgba(20,18,30,.5);backdrop-filter:blur(3px);z-index:60;
+  opacity:0;pointer-events:none;transition:opacity .25s}
 .mask.on{opacity:1;pointer-events:auto}
 .sheet{
-  position:fixed;left:0;right:0;bottom:0;z-index:70;max-width:420px;margin:0 auto;
-  background:linear-gradient(180deg,#12283F,#0A1A2C);
-  border-radius:26px 26px 0 0;border:1px solid rgba(255,255,255,.10);border-bottom:none;
-  padding:8px 18px calc(18px + env(safe-area-inset-bottom));
-  transform:translateY(102%);transition:transform .32s cubic-bezier(.22,1,.36,1);
-  max-height:86vh;overflow-y:auto;
+  position:fixed;left:0;right:0;bottom:0;z-index:70;max-width:430px;margin:0 auto;
+  background:#fff;border-radius:30px 30px 0 0;
+  padding:9px 20px calc(20px + env(safe-area-inset-bottom));
+  transform:translateY(102%);transition:transform .34s cubic-bezier(.22,1,.36,1);
+  max-height:88vh;overflow-y:auto;
 }
 .sheet.on{transform:translateY(0)}
-.sheet-grab{width:38px;height:4px;border-radius:4px;background:rgba(255,255,255,.22);margin:4px auto 12px}
-.sheet h3{margin:0 0 4px;font-size:16px;font-weight:800}
-.sheet .sub{margin:0 0 14px;font-size:12px;color:var(--text-3);line-height:1.55}
-.share-steps{display:flex;flex-direction:column;gap:12px}
-.share-step{display:flex;gap:11px;align-items:flex-start;padding:12px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
-.share-step .n{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(124,236,199,.18);color:#9FF0D8;font-size:11px;font-weight:800;display:grid;place-items:center}
+.sheet-grab{width:40px;height:4px;border-radius:4px;background:#E6E6EC;margin:4px auto 14px}
+.sheet h3{margin:0 0 6px;font-size:18px;font-weight:800;text-align:center;color:var(--ink)}
+.sheet .sub{margin:0 0 6px;font-size:12.5px;color:var(--ink-3);line-height:1.6;text-align:center}
+.channels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 16px}
+.ch{display:flex;flex-direction:column;align-items:center;gap:9px;font-size:12.5px;color:var(--ink-3);font-weight:500}
+.ch-ic{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;color:#fff;
+  box-shadow:0 8px 16px rgba(30,30,60,.10)}
+.ch-ic.wx{background:linear-gradient(150deg,#3DD68C,#1FB86B)}
+.ch-ic.moments{background:conic-gradient(from 40deg,#FFC800,#FF6B6B,#7838F2,#5698F3,#20E9F4,#00D26A,#FFC800)}
+.ch-ic.gray{background:var(--field);color:var(--purple);box-shadow:none}
+.sheet-divider{height:1px;background:var(--line);margin:4px 0 16px}
+.share-steps{display:flex;flex-direction:column;gap:10px}
+.share-step{display:flex;gap:11px;align-items:flex-start;padding:13px 14px;border-radius:16px;background:#F7F7FA}
+.share-step .n{flex:none;width:23px;height:23px;border-radius:50%;background:var(--purple-grad);color:#fff;
+  font-size:11.5px;font-weight:900;display:grid;place-items:center}
 .share-step .c{flex:1}
-.share-step .c b{display:block;font-size:13px;margin-bottom:3px}
-.share-step .c p{margin:0;font-size:11.5px;color:var(--text-3);line-height:1.55}
-.copy-box{margin-top:12px;padding:12px 13px;border-radius:14px;background:rgba(124,236,199,.07);border:1px solid rgba(124,236,199,.18);font-size:12px;line-height:1.65;color:#CFF6E9}
-.copy-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
-.wechat-tip{display:flex;gap:9px;align-items:flex-start;padding:11px 12px;border-radius:13px;background:rgba(255,201,77,.08);border:1px solid rgba(255,201,77,.2);font-size:11.5px;line-height:1.6;color:#FFE7B5;margin-top:12px}
-.big-poster{display:flex;justify-content:center;padding:4px 0 12px}
-.big-poster .poster{max-width:320px}
+.share-step .c b{display:block;font-size:13.5px;margin-bottom:3px;color:var(--ink)}
+.share-step .c p{margin:0;font-size:12px;color:var(--ink-3);line-height:1.55}
+.copy-box{margin-top:12px;padding:13px 14px;border-radius:16px;background:var(--purple-soft);
+  font-size:12.5px;line-height:1.68;color:#4E3AA8}
+.copy-row{display:flex;gap:10px;margin-top:11px}
+.copy-row .btn{flex:1}
+.wechat-tip{display:flex;gap:9px;align-items:flex-start;padding:12px 13px;border-radius:15px;
+  background:#FFF7E6;font-size:12px;line-height:1.62;color:#9A6B12;margin-top:12px}
+.sheet-cta{margin-top:18px}
+.big-poster{display:flex;justify-content:center;padding:6px 0 14px}
+.big-poster .poster{max-width:310px}
 
 /* ===== toast ===== */
-.toast{
-  position:fixed;left:50%;bottom:88px;transform:translate(-50%,14px);z-index:90;
-  background:rgba(10,26,42,.94);border:1px solid rgba(255,255,255,.16);color:#fff;
-  padding:10px 16px;border-radius:999px;font-size:12.5px;opacity:0;transition:.28s;pointer-events:none;
-  max-width:78vw;text-align:center;line-height:1.5;backdrop-filter:blur(8px)
-}
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,14px);z-index:90;
+  background:rgba(28,26,38,.94);color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;
+  opacity:0;transition:.28s;pointer-events:none;max-width:80vw;text-align:center;line-height:1.5}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ===== 演示控件 ===== */
-.demo-fab{
-  position:fixed;left:14px;bottom:16px;z-index:80;display:flex;align-items:center;gap:6px;
-  padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);
-  font-size:10.5px;color:rgba(255,255,255,.65);backdrop-filter:blur(8px)
-}
-.demo-panel{position:fixed;left:14px;bottom:58px;z-index:85;width:202px;padding:12px;border-radius:16px;background:rgba(9,23,38,.96);border:1px solid rgba(255,255,255,.16);display:none}
+.demo-fab{position:fixed;left:14px;bottom:16px;z-index:80;display:flex;align-items:center;gap:6px;
+  padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid var(--line);
+  font-size:11px;color:var(--ink-3);box-shadow:var(--shadow-card)}
+.demo-panel{position:fixed;left:14px;bottom:60px;z-index:85;width:210px;padding:13px;border-radius:18px;
+  background:#fff;border:1px solid var(--line);box-shadow:0 16px 44px rgba(30,30,60,.16);display:none}
 .demo-panel.on{display:block}
-.demo-panel b{display:block;font-size:11px;color:var(--text-3);font-weight:500;margin-bottom:8px}
-.demo-panel button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:9px;font-size:12px;color:#CFE6F5;margin-bottom:5px;background:rgba(255,255,255,.06)}
-.demo-panel button:hover{background:rgba(124,236,199,.16);color:#fff}
-.demo-panel .close{margin-top:2px;text-align:center;font-size:11px;color:var(--text-3)}
+.demo-panel b{display:block;font-size:11px;color:var(--ink-3);font-weight:600;margin-bottom:9px}
+.demo-panel button{display:block;width:100%;text-align:left;padding:9px 11px;border-radius:11px;
+  font-size:12.5px;color:var(--ink-2);margin-bottom:6px;background:var(--field)}
+.demo-panel button:hover{background:var(--purple-soft);color:var(--purple)}
+.demo-panel .close{margin-top:2px;text-align:center;font-size:11.5px;color:var(--ink-3);background:none}
 .hidden{display:none !important}
 </style>
 </head>
@@ -329,123 +333,116 @@ button{font-family:inherit;border:none;background:none;color:inherit;cursor:poin
 
   <!-- ============================================================ 视图：首页 ============================================================ -->
   <section class="view on" id="view-home">
-    <div class="topbar">
-      <div class="brand-mini"><i></i>YOUDOBOX</div>
-      <div class="top-actions">
-        <button class="rule-link" onclick="go('rules')">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#DFF6EE" stroke-width="1.8"/><path d="M12 7.4v.2M12 11v5.4" stroke="#DFF6EE" stroke-width="1.8"/></svg>
+    <div class="hero">
+      <div class="hero-top">
+        <div class="brand-mini"><i></i>YOUDOBOX</div>
+        <button class="rule-pill" onclick="go('rules')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#4A3700" stroke-width="1.9"/><path d="M12 7.4v.2M12 11v5.4" stroke="#4A3700" stroke-width="1.9"/></svg>
           活动规则
         </button>
       </div>
-    </div>
-
-    <div class="hero">
-      <svg class="hero-wave" viewBox="0 0 400 120" preserveAspectRatio="none">
-        <path d="M0 84c60-34 110-30 160-8s100 26 160 6 80-26 80-26" fill="none" stroke="rgba(124,236,199,.35)" stroke-width="1.6"/>
-        <path d="M0 104c70-30 120-24 170-4s95 22 155 4 75-22 75-22" fill="none" stroke="rgba(124,236,199,.22)" stroke-width="1.2"/>
-      </svg>
       <h1>晒出运动日常<br/><em>赢 7 天会员</em></h1>
       <p>生成孩子的专属运动分享图，发朋友圈集 7 个赞，上传截图即可领会员。</p>
       <div class="hero-tags">
-        <span class="pill">🎁 7 天会员</span>
+        <span class="pill purple">🎁 7 天会员</span>
         <span class="pill">📅 每自然月 1 次</span>
-        <span class="pill gold">⏱ 全程 1 分钟</span>
+        <span class="pill">⏱ 全程约 1 分钟</span>
       </div>
+      <svg class="hero-wave" viewBox="0 0 430 28" preserveAspectRatio="none">
+        <path d="M0 28V14C60 4 110 4 170 13C230 22 280 24 340 15C380 9 410 8 430 11V28Z" fill="#F5F5F7"/>
+      </svg>
     </div>
 
-    <!-- 海报卡 -->
-    <div class="poster-wrap">
-      <div class="poster-card">
-        <div class="poster-card-top">
-          <b>我的专属分享图</b>
-          <span id="poster-meta">按领取时点数据生成</span>
-        </div>
-        <div id="poster-host"></div>
-        <div class="theme-tabs" id="theme-tabs"></div>
-        <div class="poster-actions">
-          <button class="btn btn-primary" onclick="openShare()">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 4v11M12 4l-4 4M12 4l4 4" stroke="#063A2C" stroke-width="2"/><path d="M5 14v4.2A1.8 1.8 0 0 0 6.8 20h10.4A1.8 1.8 0 0 0 19 18.2V14" stroke="#063A2C" stroke-width="2"/></svg>
-            分享到朋友圈
-          </button>
-          <button class="btn btn-ghost" onclick="openBigPoster()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3v11m0 0l-3.6-3.6M12 14l3.6-3.6" stroke="#fff" stroke-width="1.8"/><path d="M4.5 16v3.5A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5V16" stroke="#fff" stroke-width="1.8"/></svg>
-            保存海报
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 三步 -->
-    <div class="section-title" style="margin-top:22px"><h2>三步领会员</h2><span>全程约 1 分钟</span></div>
-    <div class="sec" style="margin-top:0">
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <b>发朋友圈</b>
-          <p>配图用分享图<br/>所有人可见</p>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <b>集 7 个赞</b>
-          <p>保留满 24 小时<br/>中途别删除</p>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <b>上传截图</b>
-          <p>7 天内<br/>会员自动到账</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- 上传入口 -->
-    <div class="sec">
-      <div class="card">
-        <div class="upload-cta">
-          <div class="ic">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="18" height="13.5" rx="2.6" stroke="#9FF0D8" stroke-width="1.7"/><circle cx="12" cy="12.2" r="3.4" stroke="#9FF0D8" stroke-width="1.7"/><path d="M8.6 5.5l1-2h4.8l1 2" stroke="#9FF0D8" stroke-width="1.7"/></svg>
+    <div class="home-body">
+      <!-- 海报卡 -->
+      <div class="sec" style="margin-top:0">
+        <div class="poster-card">
+          <div class="poster-card-top">
+            <b>我的专属分享图</b>
+            <span id="poster-meta">按领取时点数据生成</span>
           </div>
-          <div class="txt">
-            <b>已完成分享？上传截图领会员</b>
-            <span>系统自动关联账号与本月，无需填写任何信息</span>
+          <div id="poster-host"></div>
+          <div class="theme-tabs" id="theme-tabs"></div>
+          <div class="poster-actions">
+            <button class="btn btn-primary" onclick="openShare()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 4v11M12 4l-4 4M12 4l4 4" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 14v4.2A1.8 1.8 0 0 0 6.8 20h10.4A1.8 1.8 0 0 0 19 18.2V14" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/></svg>
+              一键分享朋友圈
+            </button>
+            <button class="btn btn-ghost" onclick="openBigPoster()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3v11m0 0l-3.6-3.6M12 14l3.6-3.6" stroke="#333" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 16v3.5A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5V16" stroke="#333" stroke-width="1.9" stroke-linecap="round"/></svg>
+              保存海报
+            </button>
           </div>
         </div>
-        <div style="margin-top:13px">
+      </div>
+
+      <!-- 三步 -->
+      <div class="section-title"><h2>三步领会员</h2><span>全程约 1 分钟</span></div>
+      <div class="sec" style="margin-top:0">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <b>发朋友圈</b>
+            <p>使用专属分享图<br/>所有人可见</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <b>集 7 个赞</b>
+            <p>保留满 24 小时<br/>中途别删除</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <b>上传截图</b>
+            <p>审核通过后<br/>会员自动到账</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 上传入口 -->
+      <div class="sec">
+        <div class="card">
+          <div class="upload-cta">
+            <div class="ic">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="18" height="13.5" rx="2.8" stroke="#6A3AEF" stroke-width="1.8"/><circle cx="12" cy="12.2" r="3.4" stroke="#6A3AEF" stroke-width="1.8"/><path d="M8.6 5.5l1-2h4.8l1 2" stroke="#6A3AEF" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div class="txt">
+              <b>已完成分享？上传截图领会员</b>
+              <span>系统自动关联账号与本月，无需填写任何信息</span>
+            </div>
+          </div>
           <button class="btn btn-primary" id="home-upload-btn" onclick="go('upload')">上传朋友圈截图</button>
         </div>
       </div>
-    </div>
 
-    <!-- 规则摘要 -->
-    <div class="section-title" style="margin-top:22px"><h2>参与要求</h2>
-      <span onclick="go('rules')" style="color:#9FF0D8">查看完整规则 ›</span>
-    </div>
-    <div class="sec" style="margin-top:0">
-      <div class="card">
-        <div class="rule-list">
-          <div class="rule-row"><i>1</i><div><b>发布到微信朋友圈</b>，并设置为「所有人可见」<span>，不要分组或仅自己可见</span></div></div>
-          <div class="rule-row"><i>2</i><div><b>集满 7 个赞</b><span>，发布后保留满 24 小时</span></div></div>
-          <div class="rule-row"><i>3</i><div><b>截图需包含</b>完整分享海报、点赞数、发布时间 <span>三项信息</span></div></div>
-          <div class="rule-row"><i>4</i><div><b>7 天会员</b>在提交后 7 天内自动发放至本账号<span>（已是会员则顺延 7 天）</span></div></div>
+      <!-- 规则摘要 -->
+      <div class="section-title"><h2>参与要求</h2>
+        <span class="link-more" onclick="go('rules')">完整规则 ›</span>
+      </div>
+      <div class="sec" style="margin-top:0">
+        <div class="card">
+          <div class="rule-list">
+            <div class="rule-row"><i>1</i><div><b>发布到微信朋友圈</b>，并设置为「所有人可见」<span>，不要分组或仅自己可见</span></div></div>
+            <div class="rule-row"><i>2</i><div><b>集满 7 个赞</b><span>，发布后保留满 24 小时</span></div></div>
+            <div class="rule-row"><i>3</i><div><b>截图需包含</b>完整分享海报、点赞数、发布时间</div></div>
+            <div class="rule-row"><i>4</i><div><b>7 天会员</b>审核通过后 7 天内发放至本账号<span>（已是会员则顺延 7 天）</span></div></div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="sec">
-      <p style="font-size:11px;line-height:1.7;color:rgba(255,255,255,.35);margin:0 2px">
-        每个账号每自然月最多获得 1 次奖励。活动最终解释权归 YOUDOBOX 所有。
-      </p>
+      <div class="sec">
+        <p class="foot-note">每个账号每自然月最多获得 1 次奖励。活动最终解释权归 YOUDOBOX 所有。</p>
+      </div>
     </div>
   </section>
 
   <!-- ============================================================ 视图：活动规则 ============================================================ -->
   <section class="view" id="view-rules">
-    <div class="topbar">
-      <button class="back-btn" onclick="go('home')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M14 5l-7 7 7 7" stroke="#D9E9F4" stroke-width="2"/></svg>
-        返回
+    <div class="subnav">
+      <button class="icon-btn" onclick="go('home')" aria-label="返回">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="#333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <div class="brand-mini" style="font-size:11px">活动规则</div>
-      <div style="width:64px"></div>
+      <div class="title">活动规则</div>
+      <div class="nav-right"></div>
     </div>
 
     <div class="doc">
@@ -489,9 +486,10 @@ button{font-family:inherit;border:none;background:none;color:inherit;cursor:poin
       </div>
 
       <div class="doc-sec">
-        <h3><em>6</em>奖励发放</h3>
-        <p>上传截图后 <b>7 天内（含核对时间）</b>，7 天会员自动发放至上传截图的账号。</p>
-        <p>最终结果以手机端消息通知为准。当月上传次数不限，同月重复上传以<b>最新一次</b>为准，但奖励仅发放 1 次。</p>
+        <h3><em>6</em>审核与发放</h3>
+        <p>上传后由运营审核，审核通过后 <b>7 天内（含核对时间）</b>，7 天会员自动发放至上传截图的账号。</p>
+        <p>当月上传次数不限，同月重复上传以<b>最新一次</b>为准，但奖励仅发放 1 次。</p>
+        <div class="hl">常见驳回原因：点赞不足 7 个、发布后保留不足 24 小时、截图缺少海报/点赞数/时间、截图模糊或经过二次编辑。</div>
       </div>
 
       <div class="doc-sec">
@@ -506,42 +504,41 @@ button{font-family:inherit;border:none;background:none;color:inherit;cursor:poin
       </div>
     </div>
 
-    <div class="sec" style="margin-top:6px">
+    <div class="sec">
       <button class="btn btn-primary" onclick="go('home')">返回活动首页</button>
     </div>
   </section>
 
   <!-- ============================================================ 视图：上传截图 ============================================================ -->
   <section class="view" id="view-upload">
-    <div class="topbar">
-      <button class="back-btn" onclick="go('home')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M14 5l-7 7 7 7" stroke="#D9E9F4" stroke-width="2"/></svg>
-        返回
+    <div class="subnav">
+      <button class="icon-btn" onclick="go('home')" aria-label="返回">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="#333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <div class="brand-mini" style="font-size:11px">上传截图</div>
-      <div style="width:64px"></div>
+      <div class="title">上传截图</div>
+      <div class="nav-right"></div>
     </div>
 
-    <div class="sec" style="margin-top:2px">
-      <h2 style="font-size:20px;margin:4px 0 8px;font-weight:900">上传朋友圈截图</h2>
-      <p style="margin:0;font-size:12.5px;color:var(--text-2);line-height:1.6">截图在提交后自动核对，7 天内会员自动到账，无需填写任何信息。</p>
+    <div class="page-head">
+      <h2>上传朋友圈截图</h2>
+      <p>提交后由运营审核，通过后 7 天内会员自动到账，无需填写任何信息。</p>
     </div>
 
     <div class="sec">
-      <div class="card" style="padding:14px 15px">
-        <div style="font-size:12px;color:var(--text-3);margin-bottom:10px">截图里需要能看到这三项</div>
+      <div class="card">
+        <div style="font-size:13px;color:var(--ink-3);margin-bottom:13px;font-weight:600">截图里需要能看到这三项</div>
         <div class="req-list">
           <div class="req">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#7CECC7" stroke-width="1.6"/><path d="M8 12.4l2.6 2.6 5-5.4" stroke="#7CECC7" stroke-width="1.8"/></svg>
-            <span>完整的分享海报（不要裁掉底部条码）</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#6A3AEF" stroke-width="1.7"/><path d="M8 12.4l2.6 2.6 5-5.4" stroke="#6A3AEF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>完整的分享海报（不要裁掉底部二维码条）</span>
           </div>
           <div class="req">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#7CECC7" stroke-width="1.6"/><path d="M8 12.4l2.6 2.6 5-5.4" stroke="#7CECC7" stroke-width="1.8"/></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#6A3AEF" stroke-width="1.7"/><path d="M8 12.4l2.6 2.6 5-5.4" stroke="#6A3AEF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>点赞数，需 ≥ 7 个</span>
           </div>
           <div class="req">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#7CECC7" stroke-width="1.6"/><path d="M8 12.4l2.6 2.6 5-5.4" stroke="#7CECC7" stroke-width="1.8"/></svg>
-            <span>发布时间（需距提交 ≥ 24 小时）</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#6A3AEF" stroke-width="1.7"/><path d="M8 12.4l2.6 2.6 5-5.4" stroke="#6A3AEF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>发布时间（需保留满 24 小时）</span>
           </div>
         </div>
       </div>
@@ -550,7 +547,7 @@ button{font-family:inherit;border:none;background:none;color:inherit;cursor:poin
     <div class="sec" id="upload-host"></div>
 
     <div class="sec">
-      <button class="btn btn-primary" id="submit-btn" disabled onclick="submitShot()">提交截图</button>
+      <button class="btn btn-primary" id="submit-btn" disabled onclick="submitShot()">提交审核</button>
       <p class="tips">支持 JPG / PNG，单张不超过 10MB；当月可重复上传，以最新一次为准。</p>
     </div>
 
@@ -559,13 +556,12 @@ button{font-family:inherit;border:none;background:none;color:inherit;cursor:poin
 
   <!-- ============================================================ 视图：提交结果 ============================================================ -->
   <section class="view" id="view-success">
-    <div class="topbar">
-      <button class="back-btn" onclick="go('home')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M14 5l-7 7 7 7" stroke="#D9E9F4" stroke-width="2"/></svg>
-        返回首页
+    <div class="subnav">
+      <button class="icon-btn" onclick="go('home')" aria-label="返回">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="#333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <div class="brand-mini" style="font-size:11px">提交结果</div>
-      <div style="width:64px"></div>
+      <div class="title">提交结果</div>
+      <div class="nav-right"></div>
     </div>
     <div id="result-host"></div>
     <div class="sec">
@@ -573,81 +569,103 @@ button{font-family:inherit;border:none;background:none;color:inherit;cursor:poin
     </div>
   </section>
 
-  <!-- ============================================================ 遮罩 & 分享 sheet ============================================================ -->
 </div>
 
-  <div class="mask" id="mask" onclick="closeSheet()"></div>
+<!-- ============================================================ 遮罩 & 分享 sheet ============================================================ -->
+<div class="mask" id="mask" onclick="closeSheet()"></div>
 
-  <div class="sheet" id="share-sheet">
-    <div class="sheet-grab"></div>
-    <h3>分享到朋友圈</h3>
-    <p class="sub">发布时记得设置为「公开 · 所有人可见」，并保留满 24 小时。</p>
+<div class="sheet" id="share-sheet">
+  <div class="sheet-grab"></div>
+  <h3>分享到</h3>
+  <p class="sub">发布时记得设置为「公开 · 所有人可见」，并保留满 24 小时</p>
 
-    <div class="share-steps">
-      <div class="share-step">
-        <div class="n">1</div>
-        <div class="c">
-          <b>保存分享图到相册</b>
-          <p>长按下方预览图，或在活动页点「保存海报」</p>
-        </div>
-      </div>
-      <div class="share-step">
-        <div class="n">2</div>
-        <div class="c">
-          <b>打开微信 → 发现 → 朋友圈</b>
-          <p>选择刚保存的分享图，粘贴下面的文案一起发布</p>
-        </div>
-      </div>
-      <div class="share-step">
-        <div class="n">3</div>
-        <div class="c">
-          <b>发布时选择「公开」</b>
-          <p>邀请亲友点赞，集满 7 个赞后保留 24 小时</p>
-        </div>
+  <div class="channels">
+    <button class="ch" onclick="shareChannel('moments')">
+      <span class="ch-ic moments">
+        <svg width="27" height="27" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.2" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="#fff"/><path d="M12 3.8v3.2M12 17v3.2M3.8 12H7M17 12h3.2M6.2 6.2l2.3 2.3M15.5 15.5l2.3 2.3M17.8 6.2l-2.3 2.3M8.5 15.5l-2.3 2.3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </span>
+      朋友圈
+    </button>
+    <button class="ch" onclick="shareChannel('wechat')">
+      <span class="ch-ic wx">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M9.4 4C5.3 4 2 6.8 2 10.2c0 1.9 1 3.6 2.7 4.8l-.7 2.1 2.4-1.2c.9.2 1.7.4 2.6.4h.6a5.6 5.6 0 0 1-.2-1.5c0-3.2 3-5.7 6.7-5.7h.6C16.1 6.1 13 4 9.4 4Zm-2.4 4.6a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9Zm4.9 0a.95.95 0 1 1 0 1.9.95.95 0 0 1 0-1.9Z"/><path d="M22 14.7c0-2.8-2.7-5-6-5s-6 2.2-6 5 2.7 5 6 5c.7 0 1.4-.1 2-.3l2 1-.5-1.7c1.5-.9 2.5-2.4 2.5-4Zm-8-1a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Zm4 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Z"/></svg>
+      </span>
+      微信好友
+    </button>
+    <button class="ch" onclick="openBigPoster()">
+      <span class="ch-ic gray">
+        <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0l-3.8-3.8M12 15l3.8-3.8" stroke="#6A3AEF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 16v3.2A1.8 1.8 0 0 0 6.3 21h11.4a1.8 1.8 0 0 0 1.8-1.8V16" stroke="#6A3AEF" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      保存海报
+    </button>
+    <button class="ch" onclick="copyText()">
+      <span class="ch-ic gray">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="9" y="3.5" width="11.5" height="14" rx="2.2" stroke="#6A3AEF" stroke-width="1.9"/><path d="M6.5 7.5H6A1.5 1.5 0 0 0 4.5 9v9.5A1.5 1.5 0 0 0 6 20h8" stroke="#6A3AEF" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </span>
+      复制文案
+    </button>
+  </div>
+
+  <div class="sheet-divider"></div>
+
+  <div class="share-steps">
+    <div class="share-step">
+      <div class="n">1</div>
+      <div class="c">
+        <b>保存分享图到相册</b>
+        <p>点上方「保存海报」，或长按大图保存</p>
       </div>
     </div>
-
-    <div class="copy-box" id="copy-text">我家娃这个月已经在 YOUDOBOX 运动了 12 天、累计 326 分钟！客厅就是运动场，全家一起动起来 🏃‍♀️🔥</div>
-    <div class="copy-row">
-      <button class="btn btn-ghost btn-sm" onclick="copyText()" style="flex:1">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="9" y="3.5" width="11.5" height="14" rx="2" stroke="#fff" stroke-width="1.6"/><path d="M6.5 7.5H6A1.5 1.5 0 0 0 4.5 9v9.5A1.5 1.5 0 0 0 6 20h8" stroke="#fff" stroke-width="1.6"/></svg>
-        复制文案
-      </button>
-      <button class="btn btn-ghost btn-sm" onclick="openBigPoster()" style="flex:1">查看大图</button>
+    <div class="share-step">
+      <div class="n">2</div>
+      <div class="c">
+        <b>打开微信 → 发现 → 朋友圈</b>
+        <p>选择分享图，粘贴文案一起发布，并选择「公开」</p>
+      </div>
     </div>
-
-    <div class="wechat-tip">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9.2" stroke="#FFC94D" stroke-width="1.6"/><path d="M12 7.6v.2M12 11v5.2" stroke="#FFC94D" stroke-width="1.6"/></svg>
-      <span>微信内 H5 无法直接跳转朋友圈，需先保存图片再到微信发布；在家长监管 APP 内则可直接调起微信分享。</span>
-    </div>
-
-    <div style="margin-top:16px">
-      <button class="btn btn-primary" onclick="shareDone()">我已完成分享，去上传截图</button>
+    <div class="share-step">
+      <div class="n">3</div>
+      <div class="c">
+        <b>集满 7 个赞并保留 24 小时</b>
+        <p>然后截图，回到本页上传等待审核</p>
+      </div>
     </div>
   </div>
 
-  <!-- 海报大图 sheet -->
-  <div class="sheet" id="poster-sheet">
-    <div class="sheet-grab"></div>
-    <h3>分享图大图</h3>
-    <p class="sub">长按图片可保存到相册，或直接截图保存。</p>
-    <div class="big-poster" id="big-poster-host"></div>
-    <button class="btn btn-ghost" onclick="closeSheet()">关闭</button>
+  <div class="copy-box" id="copy-text">我家娃这个月已经在 YOUDOBOX 运动了 12 天、累计 326 分钟！客厅就是运动场，全家一起动起来 🏃‍♀️🔥</div>
+
+  <div class="wechat-tip">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9.2" stroke="#E0A92E" stroke-width="1.7"/><path d="M12 7.6v.2M12 11v5.2" stroke="#E0A92E" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span>微信内 H5 暂不支持直接跳转朋友圈，需先保存图片再手动发布；在家长监管 APP 内可直接调起微信分享。</span>
   </div>
 
-  <div class="toast" id="toast"></div>
-
-  <!-- 演示控件（上线删除） -->
-  <button class="demo-fab" onclick="toggleDemo()">演示</button>
-  <div class="demo-panel" id="demo-panel">
-    <b>演示控件（上线前删除）</b>
-    <button onclick="demo('fresh')">① 未参与 · 首页</button>
-    <button onclick="demo('uploaded')">② 已选图 · 待提交</button>
-    <button onclick="demo('pending')">③ 已提交 · 待发放</button>
-    <button onclick="demo('rejected')">④ 核对未通过</button>
-    <button onclick="demo('granted')">⑤ 会员已到账</button>
-    <button onclick="toggleDemo()" class="close">收起</button>
+  <div class="sheet-cta">
+    <button class="btn btn-primary" onclick="shareDone()">我已完成分享，去上传截图</button>
   </div>
+</div>
+
+<!-- 海报大图 sheet -->
+<div class="sheet" id="poster-sheet">
+  <div class="sheet-grab"></div>
+  <h3>分享图大图</h3>
+  <p class="sub">长按图片可保存到相册，或直接截图保存</p>
+  <div class="big-poster" id="big-poster-host"></div>
+  <button class="btn btn-ghost" onclick="closeSheet()">关闭</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 演示控件（上线删除） -->
+<button class="demo-fab" onclick="toggleDemo()">演示</button>
+<div class="demo-panel" id="demo-panel">
+  <b>演示控件（上线前删除）</b>
+  <button onclick="demo('fresh')">① 未参与 · 首页</button>
+  <button onclick="demo('uploaded')">② 已选图 · 待提交</button>
+  <button onclick="demo('pending')">③ 已提交 · 待审核</button>
+  <button onclick="demo('rejected')">④ 审核未通过</button>
+  <button onclick="demo('granted')">⑤ 会员已到账</button>
+  <button onclick="toggleDemo()" class="close">收起</button>
+</div>
 
 <script src="https://fastly.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
@@ -703,8 +721,8 @@ function posterHTML(themeKey){
       <div class="p-foot-txt"><b>你家也能变成运动场</b><span>扫码了解 YOUDOBOX 体感游戏机</span></div>
     </div>`;
   const art = `<div class="p-art"><img src="${MASCOT}" alt="YOUDOBOX 吉祥物" /></div>`;
-  const star = (x,y,s,c)=>`<span class="star" style="left:${x};top:${y};color:${c}">
-      <svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="${c}" opacity=".9"/></svg></span>`;
+  const star = (x,y,s,c)=>`<span class="star" style="left:${x};top:${y}">
+      <svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="${c}"/></svg></span>`;
 
   if(themeKey==='motion'){
     return `<div class="poster">${head}
@@ -713,9 +731,9 @@ function posterHTML(themeKey){
         <div class="ring"><i><b>12</b><em>个运动日</em></i></div>
         <p class="p-sub">累计运动 <b>326</b> 分钟</p>
         <div class="p-art">
-          ${star('10%','18%',18,'#FFC94D')}
-          ${star('78%','10%',13,'#FFD877')}
-          ${star('84%','44%',10,'#FFFFFF')}
+          ${star('8%','14%',18,'#FFFFFF')}
+          ${star('80%','8%',13,'#7A3AEF')}
+          ${star('86%','42%',10,'#FF5DA2')}
           <img src="${MASCOT}" alt="吉祥物" />
         </div>
       </div>${foot}</div>`;
@@ -729,8 +747,8 @@ function posterHTML(themeKey){
         <div class="p-big">186<small>分钟</small></div>
         <p class="p-sub">累计游玩时长 · 12 月</p>
         <div class="p-art">
-          ${star('8%','12%',16,'#FFC94D')}
-          ${star('80%','26%',12,'#FFFFFF')}
+          ${star('8%','12%',16,'#FFFFFF')}
+          ${star('80%','22%',12,'#FF5DA2')}
           <img src="${MASCOT}" alt="吉祥物" />
         </div>
       </div>${foot}</div>`;
@@ -746,8 +764,8 @@ function posterHTML(themeKey){
           <span class="p-chip">≈ 跑步 33 公里</span>
         </div>
         <div class="p-art">
-          ${star('12%','14%',15,'#FFC94D')}
-          ${star('76%','8%',11,'#FFD877')}
+          ${star('12%','12%',15,'#FFFFFF')}
+          ${star('76%','8%',11,'#7A3AEF')}
           <img src="${MASCOT}" alt="吉祥物" />
         </div>
       </div>${foot}</div>`;
@@ -757,7 +775,7 @@ function posterHTML(themeKey){
       <h3 class="p-title">本月大家都在玩</h3>
       <div class="p-body">
         <div class="p-rank">
-          <ul style="margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+          <ul>
             <li class="top"><b>01</b><span>体感跑酷大冒险</span></li>
             <li><b>02</b><span>全民切水果 LIVE</span></li>
             <li><b>03</b><span>羽毛球对战</span></li>
@@ -766,7 +784,7 @@ function posterHTML(themeKey){
           </ul>
         </div>
         <div class="p-art">
-          ${star('16%','10%',13,'#FFC94D')}
+          ${star('16%','8%',13,'#FFFFFF')}
           <img src="${MASCOT}" alt="吉祥物" />
         </div>
       </div>${foot}</div>`;
@@ -777,9 +795,9 @@ function posterHTML(themeKey){
       <div class="p-slogan">我家的客厅<br/>就是运动场</div>
       <p class="p-slogan-tip">全家一起跳，越玩越开心</p>
       <div class="p-art" style="flex:1">
-        ${star('10%','8%',17,'#FFC94D')}
-        ${star('80%','2%',12,'#FFFFFF')}
-        ${star('78%','46%',9,'#FFD877')}
+        ${star('10%','6%',17,'#FFFFFF')}
+        ${star('80%','2%',12,'#FF5DA2')}
+        ${star('78%','44%',9,'#7A3AEF')}
         <img src="${MASCOT}" alt="吉祥物" />
       </div>
     </div>${foot}</div>`;
@@ -790,9 +808,9 @@ function renderQR(root){
   boxes.forEach(box=>{
     box.innerHTML = '';
     if(window.QRCode){
-      new QRCode(box, {text:QR_TEXT, width:32, height:32, colorDark:'#0E4B3D', colorLight:'#FFFFFF', correctLevel:QRCode.CorrectLevel.L});
+      new QRCode(box, {text:QR_TEXT, width:34, height:34, colorDark:'#5B2BD6', colorLight:'#F6F4FC', correctLevel:QRCode.CorrectLevel.L});
     }else{
-      box.style.background = 'repeating-linear-gradient(45deg,#0E4B3D 0 2px,#fff 2px 5px)';
+      box.style.background = 'repeating-linear-gradient(45deg,#5B2BD6 0 2px,#F6F4FC 2px 5px)';
     }
   });
 }
@@ -820,11 +838,11 @@ function switchTheme(k){
 function renderHomeState(){
   const btn = document.getElementById('home-upload-btn');
   if(state.submitted){
-    btn.textContent = '查看提交状态';
-    btn.classList.add('btn-gold');
+    btn.textContent = '查看审核状态';
+    btn.classList.add('btn-yellow');
   }else{
     btn.textContent = '上传朋友圈截图';
-    btn.classList.remove('btn-gold');
+    btn.classList.remove('btn-yellow');
   }
 }
 document.getElementById('home-upload-btn').addEventListener('click', function(){
@@ -839,17 +857,17 @@ function renderUpload(){
     host.innerHTML = `
       <div class="dropzone" onclick="pickFile()">
         <div class="ic">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="18" height="13.5" rx="2.6" stroke="#9FF0D8" stroke-width="1.7"/><circle cx="12" cy="12.2" r="3.4" stroke="#9FF0D8" stroke-width="1.7"/><path d="M8.6 5.5l1-2h4.8l1 2" stroke="#9FF0D8" stroke-width="1.7"/></svg>
+          <svg width="27" height="27" viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="18" height="13.5" rx="2.8" stroke="#6A3AEF" stroke-width="1.8"/><circle cx="12" cy="12.2" r="3.4" stroke="#6A3AEF" stroke-width="1.8"/><path d="M8.6 5.5l1-2h4.8l1 2" stroke="#6A3AEF" stroke-width="1.8" stroke-linecap="round"/></svg>
         </div>
         <b>点击上传朋友圈截图</b>
-        <p>支持 JPG / PNG，单张不超过 10MB<br/>建议直接使用微信截图</p>
+        <p>支持 JPG / PNG，单张不超过 10MB<br/>建议直接使用手机系统截图</p>
       </div>`;
   }else{
     host.innerHTML = `
       <div class="shot-preview"><img src="${state.shot}" alt="朋友圈截图" /></div>
       <div class="shot-tools">
         <button class="btn btn-ghost" onclick="pickFile()">重新选择</button>
-        <button class="btn btn-ghost" onclick="clearShot()">删除</button>
+        <button class="btn btn-ghost" onclick="clearShot()">删除图片</button>
       </div>`;
   }
   document.getElementById('submit-btn').disabled = !has;
@@ -893,10 +911,10 @@ function renderResult(){
     host.innerHTML = `
       <div class="result-hero">
         <div class="result-ic warn">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 6.5v7" stroke="#FFC94D" stroke-width="2.2"/><circle cx="12" cy="17.4" r="1.3" fill="#FFC94D"/><circle cx="12" cy="12" r="9" stroke="#FFC94D" stroke-width="1.4" opacity=".55"/></svg>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M12 6.5v7" stroke="#FC6B4F" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.4" fill="#FC6B4F"/><circle cx="12" cy="12" r="9" stroke="#FC6B4F" stroke-width="1.5" opacity=".5"/></svg>
         </div>
-        <h1>本次核对未通过</h1>
-        <p>原因：<b style="color:#FFDE9B">点赞数不足 7 个</b>。请修正后重新上传，当月上传次数不限。</p>
+        <h1>本次审核未通过</h1>
+        <p>原因：<b style="color:#E0533A">点赞数不足 7 个</b>。请修正后重新上传，当月上传次数不限。</p>
       </div>
       <div class="sec">
         <div class="card">
@@ -917,7 +935,7 @@ function renderResult(){
     host.innerHTML = `
       <div class="result-hero">
         <div class="result-ic gold">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M4 9.5L12 4l8 5.5v9.5H4z" stroke="#FFD877" stroke-width="1.7"/><path d="M9 19v-5h6v5" stroke="#FFD877" stroke-width="1.7"/></svg>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M4 9.5L12 4l8 5.5v9.5H4z" stroke="#E0A92E" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 19v-5h6v5" stroke="#E0A92E" stroke-width="1.9" stroke-linejoin="round"/></svg>
         </div>
         <h1>7 天会员已到账</h1>
         <p>感谢分享！奖励已发放至本账号，去主机上继续陪孩子动起来吧。</p>
@@ -942,10 +960,10 @@ function renderResult(){
   host.innerHTML = `
     <div class="result-hero">
       <div class="result-ic">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.5l5 5L19.5 7" stroke="#7CECC7" stroke-width="2.4"/></svg>
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M4.5 12.5l5 5L19.5 7" stroke="#6A3AEF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <h1>截图已提交</h1>
-      <p>奖励将于 <b style="color:#9FF0D8">7 天内自动到账</b>，结果以家长监管 APP 消息通知为准。</p>
+      <h1>截图已提交，等待审核</h1>
+      <p>审核通过后会员将在 <b>7 天内自动到账</b>，结果以家长监管 APP 消息通知为准。</p>
     </div>
 
     <div class="sec">
@@ -990,22 +1008,30 @@ function closeSheet(){
   document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'));
   document.body.style.overflow = '';
 }
+function shareChannel(ch){
+  if(ch==='moments'){
+    copyText(true);
+    toast('文案已复制，请保存海报后到朋友圈发布');
+  }else if(ch==='wechat'){
+    toast('请先点「保存海报」，再到微信发送给好友');
+  }
+}
 function shareDone(){
   closeSheet();
-  setTimeout(()=>go('upload'), 180);
+  setTimeout(()=>go('upload'), 200);
   toast('发布后记得保留 24 小时，再来上传截图');
 }
-function copyText(){
+function copyText(silent){
   const txt = document.getElementById('copy-text').textContent.trim();
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(()=>toast('文案已复制'),()=>fallbackCopy(txt));
+    navigator.clipboard.writeText(txt).then(()=>{ if(!silent) toast('文案已复制'); },()=>fallbackCopy(txt));
   }else{ fallbackCopy(txt); }
 }
 function fallbackCopy(txt){
   const ta = document.createElement('textarea');
   ta.value = txt; ta.style.position='fixed'; ta.style.left='-9999px';
   document.body.appendChild(ta); ta.select();
-    try{ document.execCommand('copy'); toast('文案已复制'); }
+  try{ document.execCommand('copy'); toast('文案已复制'); }
   catch(e){ toast('请手动长按复制文案'); }
   document.body.removeChild(ta);
 }
@@ -1017,7 +1043,7 @@ function toast(msg){
   el.textContent = msg;
   el.classList.add('on');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>el.classList.remove('on'), 2200);
+  toastTimer = setTimeout(()=>el.classList.remove('on'), 2300);
 }
 
 /* ---------- 演示控件 ---------- */
@@ -1035,17 +1061,18 @@ function demo(kind){
   if(kind==='granted'){ state.submitted=true; state.result='granted'; go('success'); return; }
 }
 const DEMO_SHOT = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470"><rect width="360" height="470" fill="#F2F2F2"/>' +
-  '<rect x="26" y="34" width="308" height="270" rx="12" fill="#8DEECB"/>' +
-  '<rect x="46" y="54" width="60" height="8" rx="4" fill="#1B5B48"/>' +
-  '<text x="46" y="96" font-size="18" fill="#17695A" font-family="sans-serif">12 月运动记录</text>' +
-  '<circle cx="180" cy="180" r="58" fill="#EBFCF4" stroke="#2E9C7A" stroke-width="9"/>' +
-  '<circle cx="80" cy="330" r="15" fill="#2F73C4"/>' +
-  '<rect x="108" y="322" width="112" height="16" rx="8" fill="#9AA8A6"/>' +
-  '<rect x="26" y="356" width="220" height="14" rx="7" fill="#BFCAC8"/>' +
-  '<rect x="26" y="382" width="268" height="14" rx="7" fill="#BFCAC8"/>' +
-  '<rect x="26" y="410" width="150" height="14" rx="7" fill="#BFCAC8"/>' +
-  '<text x="26" y="452" font-size="12" fill="#8E9A98" font-family="sans-serif">示例截图 · 仅用于演示</text></svg>'
+  '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470"><rect width="360" height="470" fill="#F2F2F5"/>' +
+  '<rect x="26" y="34" width="308" height="270" rx="16" fill="#FFD900"/>' +
+  '<rect x="46" y="54" width="60" height="8" rx="4" fill="#7A5200"/>' +
+  '<text x="46" y="98" font-size="18" font-weight="bold" fill="#5B2BD6" font-family="sans-serif">12 月运动记录</text>' +
+  '<circle cx="180" cy="182" r="58" fill="#F6F1FF" stroke="#6A3AEF" stroke-width="9"/>' +
+  '<text x="180" y="192" font-size="30" font-weight="bold" fill="#6A3AEF" text-anchor="middle" font-family="sans-serif">12</text>' +
+  '<circle cx="80" cy="330" r="15" fill="#6A3AEF"/>' +
+  '<rect x="108" y="322" width="112" height="16" rx="8" fill="#C9C9D4"/>' +
+  '<rect x="26" y="356" width="220" height="14" rx="7" fill="#D8D8E0"/>' +
+  '<rect x="26" y="382" width="268" height="14" rx="7" fill="#D8D8E0"/>' +
+  '<rect x="26" y="410" width="150" height="14" rx="7" fill="#D8D8E0"/>' +
+  '<text x="26" y="452" font-size="12" fill="#9A9AA2" font-family="sans-serif">示例截图 · 仅用于演示</text></svg>'
 );
 
 /* ---------- 初始化 ---------- */
