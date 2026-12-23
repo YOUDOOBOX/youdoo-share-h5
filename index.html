@@ -176,10 +176,17 @@ b,strong{font-weight:700}
 .p-slogan{font-size:22px;font-weight:900;line-height:1.34;text-align:center;color:#0C4839;margin:14px 0 8px}
 .p-slogan-tip{font-size:10.5px;color:#3E8471;text-align:center}
 
-.theme-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0}
-.theme-tab{flex:none;padding:8px 14px;border-radius:999px;font-size:12.5px;color:var(--ink-2);
-  background:var(--field);white-space:nowrap;font-weight:600}
-.theme-tab.on{color:#fff;background:var(--purple-grad);font-weight:700;box-shadow:0 6px 14px rgba(106,58,239,.25)}
+.theme-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:14px 0 0}
+.theme-tab:nth-child(-n+3){grid-column:span 2}
+.theme-tab:nth-child(n+4){grid-column:span 3}
+.theme-tab{
+  display:flex;align-items:center;justify-content:center;
+  height:40px;padding:0 8px;border-radius:14px;font-size:12.5px;color:var(--ink-2);
+  background:var(--field);white-space:nowrap;font-weight:600;
+  overflow:hidden;text-overflow:ellipsis;transition:transform .15s,background .2s,color .2s,box-shadow .2s;
+}
+.theme-tab:active{transform:scale(.96)}
+.theme-tab.on{color:#fff;background:var(--purple-grad);font-weight:700;box-shadow:0 7px 16px rgba(106,58,239,.28)}
 .poster-actions{display:flex;gap:10px;margin-top:14px}
 .poster-actions .btn{height:48px;font-size:15px}
 .poster-actions .btn-primary{flex:1.5}
