@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#FFD900" />
-<title>分享赢会员 · YOUDOBOX</title>
+<title>分享赢会员 · Youdoo Box</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" />
 <style>
 :root{
@@ -332,7 +332,7 @@ b,strong{font-weight:700}
   <section class="view on" id="view-home">
     <div class="hero">
       <div class="hero-top">
-        <div class="brand-mini"><i></i>YOUDOBOX</div>
+        <div class="brand-mini"><i></i>Youdoo Box</div>
         <button class="rule-pill" onclick="go('rules')">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#4A3700" stroke-width="1.9"/><path d="M12 7.4v.2M12 11v5.4" stroke="#4A3700" stroke-width="1.9"/></svg>
           活动规则
@@ -403,7 +403,7 @@ b,strong{font-weight:700}
             </div>
             <div class="txt">
               <b>已完成分享？上传截图领会员</b>
-              <span>系统自动关联账号与本月，无需填写任何信息</span>
+              <span>账号与活动月份由主机扫码带入，无需填写任何信息</span>
             </div>
           </div>
           <button class="btn btn-primary" id="home-upload-btn" onclick="go('upload')">上传朋友圈截图</button>
@@ -426,7 +426,7 @@ b,strong{font-weight:700}
       </div>
 
       <div class="sec">
-        <p class="foot-note">每个账号每自然月最多获得 1 次奖励，每年最多领取 5 次。活动最终解释权归 YOUDOBOX 所有。</p>
+        <p class="foot-note">每个账号每自然月最多获得 1 次奖励，每年最多领取 5 次。活动最终解释权归 Youdoo Box 所有。</p>
       </div>
     </div>
   </section>
@@ -443,11 +443,11 @@ b,strong{font-weight:700}
 
     <div class="doc">
       <h1>分享赢会员</h1>
-      <div class="meta">YOUDOBOX 主机 · 朋友圈分享活动</div>
+      <div class="meta">Youdoo Box 主机 · 朋友圈分享活动</div>
 
       <div class="doc-sec">
         <h3><em>1</em>参与对象</h3>
-        <p>全部已登录的 YOUDOBOX 主机账号，家长与孩子共同参与。</p>
+        <p>由主机扫码带入账号信息的 Youdoo Box 用户，家长与孩子共同参与。H5 不提供单独登录或注册入口。</p>
       </div>
 
       <div class="doc-sec">
@@ -473,13 +473,15 @@ b,strong{font-weight:700}
           <li>点赞数（≥ 7）</li>
           <li>发布时间</li>
         </ul>
-        <p>截图在手机活动页内上传，系统自动关联账号与当月月份，无需填写任何信息。</p>
+        <p>截图在手机活动页内上传，账号与活动月份由主机扫码参数自动带入，无需填写任何信息。</p>
+        <p><b>跨月补传规则：</b>若在活动月最后一天发布朋友圈，因需保留满 24 小时而在次月上传，仍按海报活动月份和朋友圈发布时间归属原活动月，不占用次月奖励次数；若次月删除原内容并重新发布，则按新的发布时间归属。</p>
       </div>
 
       <div class="doc-sec">
         <h3><em>5</em>审核与发放</h3>
         <p>上传后由运营审核，审核通过后 <b>7 天内（含核对时间）</b>，7 天会员自动发放至上传截图的账号。</p>
-        <p>当月上传次数不限，同月重复上传以<b>最新一次</b>为准，但奖励仅发放 1 次。</p>
+        <p>同一活动月内上传次数不限，重复上传以<b>最新一次</b>为准，但奖励仅发放 1 次。</p>
+        <p>驳回后在次月修正并重新上传同一条朋友圈，仍归属原活动月工单；若删除原朋友圈并在次月重新发布，则按新发布时间重新判定活动月份。</p>
         <div class="hl">常见驳回原因：点赞不足 7 个、发布后保留不足 24 小时、截图缺少海报/点赞数/时间、截图模糊或经过二次编辑。</div>
       </div>
 
@@ -512,7 +514,7 @@ b,strong{font-weight:700}
 
     <div class="page-head">
       <h2>上传朋友圈截图</h2>
-      <p>提交后由运营审核，通过后 7 天内会员自动到账，无需填写任何信息。</p>
+      <p>账号与活动月份由主机扫码带入；提交后由运营审核，通过后 7 天内会员自动到账。</p>
     </div>
 
     <div class="sec">
@@ -539,10 +541,10 @@ b,strong{font-weight:700}
 
     <div class="sec">
       <button class="btn btn-primary" id="submit-btn" disabled onclick="submitShot()">提交审核</button>
-      <p class="tips">支持 JPG / PNG，单张不超过 10MB；当月可重复上传，以最新一次为准。</p>
+      <p class="tips">支持 JPG / PNG，单张不超过 10MB；同一活动月可重复上传，以最新一次为准。月末发布、次月补传仍归属朋友圈发布当月。</p>
     </div>
 
-    <input type="file" id="file-input" accept="image/png,image/jpeg,image/jpg,image/webp" class="hidden" />
+    <input type="file" id="file-input" accept="image/png,image/jpeg" class="hidden" />
   </section>
 
   <!-- ============================================================ 视图：提交结果 ============================================================ -->
@@ -623,7 +625,7 @@ b,strong{font-weight:700}
     </div>
   </div>
 
-  <div class="copy-box" id="copy-text">我家娃这个月已经在 YOUDOBOX 运动了 12 天、累计 326 分钟！客厅就是运动场，全家一起动起来 🏃‍♀️🔥</div>
+  <div class="copy-box" id="copy-text">我和孩子在 Youdoo Box 一起玩、一起动，客厅也能变成亲子游乐场。分享我们的快乐时刻，欢迎一起来加入～</div>
 
   <div class="wechat-tip">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9.2" stroke="#E0A92E" stroke-width="1.7"/><path d="M12 7.6v.2M12 11v5.2" stroke="#E0A92E" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -667,12 +669,35 @@ b,strong{font-weight:700}
 const MASCOT = "assets/mascot-small.png";
 const QR_TEXT = "https://youdoo.com/activity";
 
+function readHostContext(){
+  try{
+    const q = new URLSearchParams(window.location.search);
+    const rawMonth = q.get('month') || q.get('activityMonth') || '';
+    let monthLabel = '';
+    if(/^\d{4}-\d{2}$/.test(rawMonth)){
+      const [y,m] = rawMonth.split('-').map(Number);
+      monthLabel = `${y} 年 ${m} 月`;
+    }
+    return {
+      accountRef: q.get('accountRef') || q.get('uid') || '',
+      deviceId: q.get('deviceId') || '',
+      theme: q.get('theme') || '',
+      activityMonth: monthLabel
+    };
+  }catch(e){
+    return {};
+  }
+}
+
+const hostContext = readHostContext();
 const state = {
   view: 'home',
-  theme: 'motion',
+  theme: hostContext.theme || 'motion',
   shot: null,
   submitted: false,
-  result: 'pending'   // pending | rejected | granted
+  result: 'pending',  // pending | rejected | granted
+  activityMonth: hostContext.activityMonth || '2026 年 12 月',
+  accountLabel: '主机扫码带入'
 };
 
 /* ---------- 埋点（对应文档第九章事件表） ---------- */
@@ -697,13 +722,13 @@ function go(view){
 
 /* ---------- 海报渲染 ---------- */
 function posterHTML(themeKey){
-  const head = `<div class="p-head"><span class="p-brand">YOUDOBOX</span><span class="p-ym">2026 / 12</span></div>`;
+  const head = `<div class="p-head"><span class="p-brand">Youdoo Box</span><span class="p-ym">2026 / 12</span></div>`;
   const foot = `
     <div class="p-foot">
       <div class="qr" data-qr="1"></div>
-      <div class="p-foot-txt"><b>你家也能变成运动场</b><span>扫码了解 YOUDOBOX 体感游戏机</span></div>
+      <div class="p-foot-txt"><b>你家也能变成运动场</b><span>扫码了解 Youdoo Box 体感游戏机</span></div>
     </div>`;
-  const art = `<div class="p-art"><img src="${MASCOT}" alt="YOUDOBOX 吉祥物" /></div>`;
+  const art = `<div class="p-art"><img src="${MASCOT}" alt="Youdoo Box 吉祥物" /></div>`;
   const star = (x,y,s,c)=>`<span class="star" style="left:${x};top:${y}">
       <svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="${c}"/></svg></span>`;
 
@@ -802,7 +827,7 @@ function renderPoster(){
   const host = document.getElementById('poster-host');
   host.innerHTML = posterHTML(state.theme);
   renderQR(host);
-  document.getElementById('poster-meta').textContent = '按领取时点数据生成 · 12 月';
+  document.getElementById('poster-meta').textContent = `按领取时点数据生成 · ${state.activityMonth}`;
 }
 
 /* ---------- 首页状态 ---------- */
@@ -852,7 +877,7 @@ function pickFile(){
 document.getElementById('file-input').addEventListener('change', function(e){
   const file = e.target.files && e.target.files[0];
   if(!file) return;
-  if(!/^image\//.test(file.type)){ toast('请上传图片文件'); return; }
+  if(!['image/jpeg','image/png'].includes(file.type)){ toast('请上传 JPG 或 PNG 图片'); return; }
   if(file.size > 10 * 1024 * 1024){ toast('图片超过 10MB，请压缩后再上传'); return; }
   const reader = new FileReader();
   reader.onload = ev=>{
@@ -885,14 +910,14 @@ function renderResult(){
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M12 6.5v7" stroke="#FC6B4F" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.4" fill="#FC6B4F"/><circle cx="12" cy="12" r="9" stroke="#FC6B4F" stroke-width="1.5" opacity=".5"/></svg>
         </div>
         <h1>本次审核未通过</h1>
-        <p>原因：<b style="color:#E0533A">点赞数不足 7 个</b>。请修正后重新上传，当月上传次数不限。</p>
+        <p>原因：<b style="color:#E0533A">点赞数不足 7 个</b>。请修正后重新上传；同一活动月内可重复提交。</p>
       </div>
       <div class="sec">
         <div class="card">
           <div class="info-list">
             <div class="info-row"><span>提交时间</span><b>${stamp}</b></div>
-            <div class="info-row"><span>统计月份</span><b>2026 年 12 月</b></div>
-            <div class="info-row"><span>账号</span><b>已自动关联</b></div>
+            <div class="info-row"><span>统计月份</span><b>${state.activityMonth}</b></div>
+            <div class="info-row"><span>账号</span><b>${state.accountLabel}</b></div>
           </div>
         </div>
       </div>
@@ -919,7 +944,7 @@ function renderResult(){
       <div class="sec">
         <div class="card">
           <div class="info-list">
-            <div class="info-row"><span>统计月份</span><b>2026 年 12 月</b></div>
+            <div class="info-row"><span>统计月份</span><b>${state.activityMonth}</b></div>
             <div class="info-row"><span>下次可参与</span><b>2027 年 1 月</b></div>
           </div>
         </div>
@@ -947,11 +972,11 @@ function renderResult(){
       <div class="card">
         <div class="info-list">
           <div class="info-row"><span>提交时间</span><b>${stamp}</b></div>
-          <div class="info-row"><span>统计月份</span><b>2026 年 12 月</b></div>
-          <div class="info-row"><span>账号</span><b>已自动关联</b></div>
+          <div class="info-row"><span>统计月份</span><b>${state.activityMonth}</b></div>
+          <div class="info-row"><span>账号</span><b>${state.accountLabel}</b></div>
         </div>
       </div>
-      <p class="tips">当月可重复上传，以最新一次提交为准；奖励仅发放 1 次。</p>
+      <p class="tips">同一活动月可重复上传，以最新一次提交为准；月末发布、次月补传仍归属原活动月，奖励仅发放 1 次。</p>
       <div style="margin-top:10px">
         <button class="btn btn-ghost" onclick="go('upload')">重新上传截图</button>
       </div>
