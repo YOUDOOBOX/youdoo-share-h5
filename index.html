@@ -176,17 +176,16 @@ b,strong{font-weight:700}
 .p-slogan{font-size:22px;font-weight:900;line-height:1.34;text-align:center;color:#0C4839;margin:14px 0 8px}
 .p-slogan-tip{font-size:10.5px;color:#3E8471;text-align:center}
 
-.theme-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:14px 0 0}
-.theme-tab:nth-child(-n+3){grid-column:span 2}
-.theme-tab:nth-child(n+4){grid-column:span 3}
+.theme-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:14px 0 0}
 .theme-tab{
-  display:flex;align-items:center;justify-content:center;
-  height:40px;padding:0 8px;border-radius:14px;font-size:12.5px;color:var(--ink-2);
-  background:var(--field);white-space:nowrap;font-weight:600;
-  overflow:hidden;text-overflow:ellipsis;transition:transform .15s,background .2s,color .2s,box-shadow .2s;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  min-height:54px;padding:7px 2px 6px;border-radius:15px;font-size:10.5px;color:var(--ink-3);
+  background:var(--field);white-space:nowrap;font-weight:600;line-height:1;
+  transition:transform .15s,background .2s,color .2s,box-shadow .2s;
 }
-.theme-tab:active{transform:scale(.96)}
-.theme-tab.on{color:#fff;background:var(--purple-grad);font-weight:700;box-shadow:0 7px 16px rgba(106,58,239,.28)}
+.theme-tab svg{width:19px;height:19px;display:block}
+.theme-tab:active{transform:scale(.95)}
+.theme-tab.on{color:#fff;background:var(--purple-grad);font-weight:700;box-shadow:0 7px 15px rgba(106,58,239,.28)}
 .poster-actions{display:flex;gap:10px;margin-top:14px}
 .poster-actions .btn{height:48px;font-size:15px}
 .poster-actions .btn-primary{flex:1.5}
@@ -685,12 +684,20 @@ const MASCOT = "assets/mascot-small.png";
 const QR_TEXT = "https://youdoo.com/activity";
 
 const THEMES = [
-  {k:'motion',    name:'月度运动',   disabled:false},
-  {k:'experience',name:'游戏体验官', disabled:false},
-  {k:'calorie',   name:'热量消耗',   disabled:false},
-  {k:'ranking',   name:'热门推荐',   disabled:false},
-  {k:'brand',     name:'youdoo运动', disabled:false}
+  {k:'motion',    name:'月度运动',   short:'运动', disabled:false},
+  {k:'experience',name:'游戏体验官', short:'游戏', disabled:false},
+  {k:'calorie',   name:'热量消耗',   short:'热量', disabled:false},
+  {k:'ranking',   name:'热门推荐',   short:'榜单', disabled:false},
+  {k:'brand',     name:'youdoo运动', short:'品牌', disabled:false}
 ];
+
+const TPL_ICONS = {
+  motion:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5.2-5.2 3.6 3.6L21 7.2"/><path d="M16.5 7.2H21v4.5"/></svg>',
+  experience:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7.5" width="19" height="10" rx="5"/><path d="M7.5 10.8v3.4M5.8 12.5h3.4"/><circle cx="15.4" cy="11.8" r=".9" fill="currentColor" stroke="none"/><circle cx="17.8" cy="13.6" r=".9" fill="currentColor" stroke="none"/></svg>',
+  calorie:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c.6 2.6-1.4 3.8-2.6 5.4C8.2 10.2 7.5 11.6 7.5 13.4A4.5 4.5 0 0 0 12 18a4.5 4.5 0 0 0 4.5-4.6c0-1.7-.8-3-1.8-4.2-.4.9-1 1.5-1.8 1.9.4-2.6-.1-5.4-.9-7.9Z"/></svg>',
+  ranking:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V11M12 20V4M17 20v-6"/><path d="M4 20h16"/></svg>',
+  brand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.8 4.5 13.2H11l-1 8 8.5-10.6H12l1-7.8Z"/></svg>'
+};
 
 const state = {
   view: 'home',
@@ -833,7 +840,9 @@ function renderPoster(){
 function renderTabs(){
   document.getElementById('theme-tabs').innerHTML = THEMES.map(t=>`
     <button class="theme-tab ${state.theme===t.k?'on':''}" ${t.disabled?'disabled':''}
-      onclick="switchTheme('${t.k}')">${t.name}</button>`).join('');
+      onclick="switchTheme('${t.k}')" aria-label="${t.name}">
+      ${TPL_ICONS[t.k]||''}<span>${t.short||t.name}</span>
+    </button>`).join('');
 }
 function switchTheme(k){
   const t = THEMES.find(x=>x.k===k);
