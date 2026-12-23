@@ -117,63 +117,64 @@ b,strong{font-weight:700}
 .poster-card-top span{font-size:11.5px;color:var(--ink-3)}
 
 .poster{
-  position:relative;width:100%;aspect-ratio:3/4;border-radius:20px;overflow:hidden;
-  background:linear-gradient(168deg,#FFE23D 0%,#FFC800 100%);
-  color:#4A2E00;padding:16px 16px 0;display:flex;flex-direction:column;
-  box-shadow:0 12px 30px rgba(214,158,0,.28);
+  position:relative;width:100%;aspect-ratio:3/4;border-radius:16px;overflow:hidden;
+  background:linear-gradient(165deg,#C6FAE7 0%,#8DEECB 38%,#57D8B2 100%);
+  color:#0B3B33;padding:15px 15px 0;
+  display:flex;flex-direction:column;
+  box-shadow:0 10px 30px rgba(20,90,70,.22);
 }
-.poster::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background-image:radial-gradient(rgba(255,255,255,.35) 2.2px,transparent 2.4px);
-  background-size:34px 34px;background-position:8px 10px}
+.poster::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:52px;
+  background:repeating-linear-gradient(104deg,rgba(43,150,118,.16) 0 2px,transparent 2px 13px);
+  opacity:.7;pointer-events:none;
+}
 .p-head{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
-.p-brand{font-size:11px;font-weight:900;letter-spacing:.14em;color:#7A5200}
-.p-ym{font-size:10px;font-weight:800;color:#8A5A00;background:rgba(255,255,255,.55);padding:3px 8px;border-radius:999px}
-.p-title{margin:12px 0 8px;font-size:21px;font-weight:900;text-align:center;line-height:1.25;position:relative;z-index:2;
-  color:#FFE45C;-webkit-text-stroke:1.4px #5B2BD6;
-  text-shadow:0 2px 0 #FF5DA2,0 4px 0 #5B2BD6,0 7px 10px rgba(91,43,214,.28);letter-spacing:.02em}
+.p-brand{font-size:11px;font-weight:900;letter-spacing:.16em;color:#0E4B3D}
+.p-ym{font-size:10px;font-weight:700;color:#8A5A00;letter-spacing:.06em}
+.p-title{margin:10px 0 8px;font-size:18px;font-weight:900;text-align:center;color:#0C4839;letter-spacing:.02em}
 .p-body{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;min-height:0}
-.ring{width:104px;height:104px;border-radius:50%;position:relative;display:grid;place-items:center;margin:4px 0 8px;
-  background:conic-gradient(var(--purple) 0deg 236deg,#fff 236deg 360deg);
-  box-shadow:0 8px 18px rgba(91,43,214,.25)}
-.ring i{width:82px;height:82px;border-radius:50%;background:#F6F1FF;font-style:normal;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-.ring b{font-size:26px;line-height:1;color:var(--purple);font-weight:900}
-.ring em{font-style:normal;font-size:10px;color:#8B7BB8;font-weight:600}
-.p-sub{font-size:11.5px;color:#6E4D00;text-align:center;font-weight:500}
-.p-sub b{color:#4A2E00;font-weight:900;font-size:13px}
-.p-art{position:relative;flex:none;height:148px;margin-top:auto;width:100%;display:flex;align-items:flex-end;justify-content:center}
-.p-art::before{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
-  width:210px;height:118px;border-radius:26px;
-  background:linear-gradient(160deg,#4F8DFF 0%,#6A3AEF 100%);
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 10px 20px rgba(70,60,180,.30)}
-.p-art img{position:relative;z-index:1;height:100%;width:auto;max-width:74%;object-fit:contain;
-  filter:drop-shadow(0 8px 12px rgba(40,20,80,.28))}
-.star{position:absolute;z-index:2}
+.ring{
+  width:106px;height:106px;border-radius:50%;position:relative;
+  display:grid;place-items:center;margin:2px 0 8px;
+  background:conic-gradient(#2E9C7A 0deg 236deg,rgba(255,255,255,.92) 236deg 360deg);
+}
+.ring i{
+  width:84px;height:84px;border-radius:50%;background:#EBFCF4;font-style:normal;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+}
+.ring b{font-size:26px;line-height:1;color:#0C5A45;font-weight:900}
+.ring em{font-style:normal;font-size:10px;color:#3E8471}
+.p-sub{font-size:11px;color:#22624F;text-align:center}
+.p-sub b{color:#0C4839;font-weight:900;font-size:13px}
+.p-art{position:relative;flex:none;height:150px;margin-top:auto;width:100%;display:flex;align-items:flex-end;justify-content:center;padding-top:4px}
+.p-art img{height:100%;width:auto;max-width:78%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(20,90,70,.20))}
+.star{position:absolute;color:#8A5A00;opacity:.85;z-index:2}
 .star svg{display:block}
-.p-foot{position:relative;z-index:3;flex:none;margin:10px -16px 0;background:#fff;padding:10px 14px;
-  display:flex;align-items:center;gap:10px;min-height:58px}
-.qr{width:42px;height:42px;border-radius:8px;flex:none;display:grid;place-items:center;background:#F6F4FC;overflow:hidden}
-.qr canvas{display:block;width:40px !important;height:40px !important}
+.p-foot{
+  position:relative;z-index:3;flex:none;margin:8px -15px 0;background:#fff;padding:10px 12px;
+  display:flex;align-items:center;gap:10px;min-height:58px;
+}
+.qr{width:40px;height:40px;border-radius:5px;flex:none;display:grid;place-items:center;background:#F4F7F6;overflow:hidden}
+.qr canvas{display:block;width:38px !important;height:38px !important}
+.qr img{display:none}
 .p-foot-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
-.p-foot-txt b{font-size:11.5px;color:#2A1D55;font-weight:800;white-space:nowrap}
-.p-foot-txt span{font-size:9.5px;color:#9A9AA2;white-space:nowrap}
-.p-big{font-size:36px;font-weight:900;color:var(--purple);line-height:1.05;text-align:center;margin:8px 0 4px;
-  text-shadow:0 3px 0 rgba(255,255,255,.7)}
-.p-big small{font-size:12px;font-weight:800;margin-left:3px;color:#7A5200}
-.p-label{font-size:10.5px;letter-spacing:.1em;color:#8A5A00;margin:12px 0 4px;font-weight:700}
-.p-game{font-size:19px;font-weight:900;color:#4A2E00;margin:0 0 6px;text-align:center;line-height:1.3}
+.p-foot-txt b{font-size:11px;color:#123A2E;font-weight:800;white-space:nowrap}
+.p-foot-txt span{font-size:9px;color:#7C8F92;white-space:nowrap}
+.p-big{font-size:34px;font-weight:900;color:#0C5A45;line-height:1.05;text-align:center;margin:6px 0 4px}
+.p-big small{font-size:12px;font-weight:700;margin-left:3px;color:#3E8471}
+.p-label{font-size:10px;letter-spacing:.1em;color:#3E8471;margin:12px 0 4px}
+.p-game{font-size:19px;font-weight:900;color:#0C4839;margin:0 0 6px;text-align:center;line-height:1.3}
 .p-chips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;justify-content:center}
-.p-chip{background:rgba(255,255,255,.85);border-radius:999px;padding:5px 10px;font-size:10px;color:#6A3AEF;font-weight:700}
-.p-rank{width:100%;margin-top:8px}
-.p-rank ul{margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.p-rank li{display:flex;align-items:center;gap:8px;list-style:none;font-size:12px;color:#4A2E00;font-weight:600}
-.p-rank li b{font-size:11px;color:#B09A55;font-weight:900;width:16px}
-.p-rank li.top b{color:var(--purple)}
-.p-rank li.top span{color:#2A1D55;font-weight:900}
+.p-chip{background:rgba(255,255,255,.86);border-radius:999px;padding:5px 9px;font-size:10px;color:#22624F;font-weight:700}
+.p-rank{width:100%;margin-top:8px;display:flex;flex-direction:column;gap:7px}
+.p-rank ul{margin:0;padding:0}
+.p-rank li{display:flex;align-items:center;gap:8px;list-style:none;font-size:12px;color:#17493B}
+.p-rank li b{font-size:11px;color:#7C8F92;font-weight:800;width:16px}
+.p-rank li.top b{color:#C07A00}
+.p-rank li.top span{color:#0C4839;font-weight:800}
 .p-rank li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.p-slogan{font-size:24px;font-weight:900;line-height:1.36;text-align:center;color:#4A2E00;margin:16px 0 8px;
-  text-shadow:0 2px 0 rgba(255,255,255,.65)}
-.p-slogan-tip{font-size:11px;color:#7A5200;text-align:center;font-weight:600}
+.p-slogan{font-size:22px;font-weight:900;line-height:1.34;text-align:center;color:#0C4839;margin:14px 0 8px}
+.p-slogan-tip{font-size:10.5px;color:#3E8471;text-align:center}
 
 .theme-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0}
 .theme-tab{flex:none;padding:8px 14px;border-radius:999px;font-size:12.5px;color:var(--ink-2);
@@ -731,9 +732,9 @@ function posterHTML(themeKey){
         <div class="ring"><i><b>12</b><em>个运动日</em></i></div>
         <p class="p-sub">累计运动 <b>326</b> 分钟</p>
         <div class="p-art">
-          ${star('8%','14%',18,'#FFFFFF')}
-          ${star('80%','8%',13,'#7A3AEF')}
-          ${star('86%','42%',10,'#FF5DA2')}
+          ${star('8%','18%',18,'#FFC94D')}
+          ${star('78%','10%',13,'#FFD877')}
+          ${star('84%','44%',10,'#FFFFFF')}
           <img src="${MASCOT}" alt="吉祥物" />
         </div>
       </div>${foot}</div>`;
@@ -747,8 +748,8 @@ function posterHTML(themeKey){
         <div class="p-big">186<small>分钟</small></div>
         <p class="p-sub">累计游玩时长 · 12 月</p>
         <div class="p-art">
-          ${star('8%','12%',16,'#FFFFFF')}
-          ${star('80%','22%',12,'#FF5DA2')}
+          ${star('8%','12%',16,'#FFC94D')}
+          ${star('80%','26%',12,'#FFFFFF')}
           <img src="${MASCOT}" alt="吉祥物" />
         </div>
       </div>${foot}</div>`;
@@ -764,8 +765,8 @@ function posterHTML(themeKey){
           <span class="p-chip">≈ 跑步 33 公里</span>
         </div>
         <div class="p-art">
-          ${star('12%','12%',15,'#FFFFFF')}
-          ${star('76%','8%',11,'#7A3AEF')}
+          ${star('12%','14%',15,'#FFC94D')}
+          ${star('76%','8%',11,'#FFD877')}
           <img src="${MASCOT}" alt="吉祥物" />
         </div>
       </div>${foot}</div>`;
@@ -784,7 +785,7 @@ function posterHTML(themeKey){
           </ul>
         </div>
         <div class="p-art">
-          ${star('16%','8%',13,'#FFFFFF')}
+          ${star('16%','10%',13,'#FFC94D')}
           <img src="${MASCOT}" alt="吉祥物" />
         </div>
       </div>${foot}</div>`;
@@ -795,9 +796,9 @@ function posterHTML(themeKey){
       <div class="p-slogan">我家的客厅<br/>就是运动场</div>
       <p class="p-slogan-tip">全家一起跳，越玩越开心</p>
       <div class="p-art" style="flex:1">
-        ${star('10%','6%',17,'#FFFFFF')}
-        ${star('80%','2%',12,'#FF5DA2')}
-        ${star('78%','44%',9,'#7A3AEF')}
+        ${star('10%','8%',17,'#FFC94D')}
+        ${star('80%','2%',12,'#FFFFFF')}
+        ${star('78%','46%',9,'#FFD877')}
         <img src="${MASCOT}" alt="吉祥物" />
       </div>
     </div>${foot}</div>`;
@@ -808,7 +809,7 @@ function renderQR(root){
   boxes.forEach(box=>{
     box.innerHTML = '';
     if(window.QRCode){
-      new QRCode(box, {text:QR_TEXT, width:34, height:34, colorDark:'#5B2BD6', colorLight:'#F6F4FC', correctLevel:QRCode.CorrectLevel.L});
+      new QRCode(box, {text:QR_TEXT, width:34, height:34, colorDark:'#0E4B3D', colorLight:'#FFFFFF', correctLevel:QRCode.CorrectLevel.L});
     }else{
       box.style.background = 'repeating-linear-gradient(45deg,#5B2BD6 0 2px,#F6F4FC 2px 5px)';
     }
@@ -1062,17 +1063,17 @@ function demo(kind){
 }
 const DEMO_SHOT = 'data:image/svg+xml;utf8,' + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470"><rect width="360" height="470" fill="#F2F2F5"/>' +
-  '<rect x="26" y="34" width="308" height="270" rx="16" fill="#FFD900"/>' +
-  '<rect x="46" y="54" width="60" height="8" rx="4" fill="#7A5200"/>' +
-  '<text x="46" y="98" font-size="18" font-weight="bold" fill="#5B2BD6" font-family="sans-serif">12 月运动记录</text>' +
-  '<circle cx="180" cy="182" r="58" fill="#F6F1FF" stroke="#6A3AEF" stroke-width="9"/>' +
-  '<text x="180" y="192" font-size="30" font-weight="bold" fill="#6A3AEF" text-anchor="middle" font-family="sans-serif">12</text>' +
-  '<circle cx="80" cy="330" r="15" fill="#6A3AEF"/>' +
-  '<rect x="108" y="322" width="112" height="16" rx="8" fill="#C9C9D4"/>' +
-  '<rect x="26" y="356" width="220" height="14" rx="7" fill="#D8D8E0"/>' +
-  '<rect x="26" y="382" width="268" height="14" rx="7" fill="#D8D8E0"/>' +
-  '<rect x="26" y="410" width="150" height="14" rx="7" fill="#D8D8E0"/>' +
-  '<text x="26" y="452" font-size="12" fill="#9A9AA2" font-family="sans-serif">示例截图 · 仅用于演示</text></svg>'
+  '<rect x="26" y="34" width="308" height="270" rx="16" fill="#8DEECB"/>' +
+  '<rect x="46" y="54" width="60" height="8" rx="4" fill="#1B5B48"/>' +
+  '<text x="46" y="98" font-size="18" font-weight="bold" fill="#17695A" font-family="sans-serif">12 月运动记录</text>' +
+  '<circle cx="180" cy="182" r="58" fill="#EBFCF4" stroke="#2E9C7A" stroke-width="9"/>' +
+  '<text x="180" y="192" font-size="30" font-weight="bold" fill="#0C5A45" text-anchor="middle" font-family="sans-serif">12</text>' +
+  '<circle cx="80" cy="330" r="15" fill="#2F73C4"/>' +
+  '<rect x="108" y="322" width="112" height="16" rx="8" fill="#9AA8A6"/>' +
+  '<rect x="26" y="356" width="220" height="14" rx="7" fill="#BFCAC8"/>' +
+  '<rect x="26" y="382" width="268" height="14" rx="7" fill="#BFCAC8"/>' +
+  '<rect x="26" y="410" width="150" height="14" rx="7" fill="#BFCAC8"/>' +
+  '<text x="26" y="452" font-size="12" fill="#8E9A98" font-family="sans-serif">示例截图 · 仅用于演示</text></svg>'
 );
 
 /* ---------- 初始化 ---------- */
